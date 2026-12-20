@@ -1,0 +1,49 @@
+# Достижения программы прогресса.
+# Выдаются только если условие подтверждается роадмапом и записями progress/.
+achievements:
+  - id: ls-certification
+    title: "Сертификация ls: 26 из 26"
+    condition: "В записи прогресса прямо указано, что сертификация ls сдана на 26 из 26."
+    rule:
+      type: progress_file_contains
+      file: progress/2026-12-01-ls-certification.md
+      contains: "26 из 26"
+
+  - id: first-passed
+    title: "Первая тема пройдена"
+    condition: "Хотя бы одна тема основной шкалы имеет статус «Пройдено»."
+    rule:
+      type: main_passed_at_least
+      count: 1
+
+  - id: first-10
+    title: "Первые 10 тем пройдены"
+    condition: "Не меньше 10 тем основной шкалы имеют статус «Пройдено»."
+    rule:
+      type: main_passed_at_least
+      count: 10
+
+  - id: terminal-complete
+    title: "Раздел терминала завершён"
+    condition: "Все темы подраздела labs/linux-basics / 1.live-in-terminal имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/linux-basics / 1.live-in-terminal"
+
+  - id: processes-repeat
+    title: "Повторение процессов начато"
+    condition: "Обе темы labs/linux-processes/00-basics и labs/linux-processes/01-lab имеют статус «Повторение»."
+    rule:
+      type: topics_have_status
+      ids:
+        - "labs/linux-processes/00-basics"
+        - "labs/linux-processes/01-lab"
+      status: "Повторение"
+
+  - id: previous-linux-exam
+    title: "Прошлый экзамен Linux сдан"
+    condition: "В записи previous/linux-exam сказано, что итоговый экзамен сдан."
+    rule:
+      type: progress_id_status_contains
+      id: previous/linux-exam
+      contains: "сдан"
