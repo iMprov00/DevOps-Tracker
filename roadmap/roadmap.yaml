@@ -334,389 +334,9 @@ topics:
     summary: "MBR, GPT и файловые системы."
     status: "Не начато"
     note: ""
-  - id: "labs/linux-basics/networking/abstract1"
-    path: "labs/linux-basics/networking/abstract1"
-    order: 33
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "Конспект по сетям 1"
-    summary: "Вводный конспект: сеть и порты."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab01-routing-dnat"
-    path: "labs/linux-basics/networking/lab01-routing-dnat"
-    order: 34
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "Маршрутизация и DNAT"
-    summary: "Статическая маршрутизация и проброс портов."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab02-loadbalancer"
-    path: "labs/linux-basics/networking/lab02-loadbalancer"
-    order: 35
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "Балансировка HAProxy"
-    summary: "Балансировка трафика и отказ."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab03-wireguard"
-    path: "labs/linux-basics/networking/lab03-wireguard"
-    order: 36
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "VPN WireGuard"
-    summary: "Защищённые туннели WireGuard."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab04-vlan"
-    path: "labs/linux-basics/networking/lab04-vlan"
-    order: 37
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "VLAN 802.1q"
-    summary: "Тегирование трафика."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab05-dns-dhcp"
-    path: "labs/linux-basics/networking/lab05-dns-dhcp"
-    order: 38
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "DNS и DHCP на dnsmasq"
-    summary: "Внутренний DNS и DHCP."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab06-linux-bridge"
-    path: "labs/linux-basics/networking/lab06-linux-bridge"
-    order: 39
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "Сетевой мост Linux"
-    summary: "Мосты и изоляция L2."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab07-ip-nftables"
-    path: "labs/linux-basics/networking/lab07-ip-nftables"
-    order: 40
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "iptables и nftables"
-    summary: "Фильтрация трафика."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab08-gcp-cloud-nat"
-    path: "labs/linux-basics/networking/lab08-gcp-cloud-nat"
-    order: 41
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "Cloud NAT в GCP"
-    summary: "Облачный NAT."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab09-traffic-control"
-    path: "labs/linux-basics/networking/lab09-traffic-control"
-    order: 42
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "Traffic Control"
-    summary: "Эмуляция плохой сети."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab10-bgp"
-    path: "labs/linux-basics/networking/lab10-bgp"
-    order: 43
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "BGP с BIRD"
-    summary: "Динамическая маршрутизация."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab11-mini-docker"
-    path: "labs/linux-basics/networking/lab11-mini-docker"
-    order: 44
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "Сеть контейнера своими руками"
-    summary: "namespaces, bridge, veth, DNAT."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/networking/lab12-cni-intro"
-    path: "labs/linux-basics/networking/lab12-cni-intro"
-    order: 45
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics / networking"
-    title: "Введение в CNI"
-    summary: "Плагины CNI изнутри."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/resource-management"
-    path: "labs/linux-basics/resource-management"
-    order: 46
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics"
-    title: "Управление ресурсами: swap"
-    summary: "Увеличение размера swap."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/lfcs-mock-exam"
-    path: "labs/linux-basics/lfcs-mock-exam"
-    order: 47
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics"
-    title: "Пробный экзамен LFCS"
-    summary: "18 практических задач после терминала."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-basics/linux-screening-prep"
-    path: "labs/linux-basics/linux-screening-prep"
-    order: 48
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-basics"
-    title: "Подготовка к Linux-скринингу"
-    summary: "Загрузка, systemd, диски и смежные вопросы."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-memory/lab01"
-    path: "labs/linux-memory/lab01"
-    order: 49
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-memory"
-    title: "Память: основы и инциденты"
-    summary: "free, vmstat, pmap, swap, OOM."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-memory/lab02"
-    path: "labs/linux-memory/lab02"
-    order: 50
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-memory"
-    title: "Память: лимиты cgroup v2"
-    summary: "memory.max, memory.high, oom_score_adj."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-memory/lab03"
-    path: "labs/linux-memory/lab03"
-    order: 51
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-memory"
-    title: "Transparent Hugepages и СУБД"
-    summary: "THP, CoW и базы данных."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-cgroups/1.using-cgroup-v2-cpu"
-    path: "labs/linux-cgroups/1.using-cgroup-v2-cpu"
-    order: 52
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-cgroups"
-    title: "cgroup v2: CPU"
-    summary: "Ограничение процессора."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-cgroups/2.using-cgroup-v2-io"
-    path: "labs/linux-cgroups/2.using-cgroup-v2-io"
-    order: 53
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-cgroups"
-    title: "cgroup v2: I/O"
-    summary: "Ограничение скорости записи на диск."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-cgroups/3.using-cgroup-v2-mem"
-    path: "labs/linux-cgroups/3.using-cgroup-v2-mem"
-    order: 54
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-cgroups"
-    title: "cgroup v2: память"
-    summary: "Ограничение оперативной памяти."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-processes/00-basics"
-    path: "labs/linux-processes/00-basics"
-    order: 55
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-processes"
-    title: "Лаба 00: основы процессов"
-    summary: "ps, /proc, дескрипторы, сигналы, systemd, зомби, фон, FIFO, strace, lsof."
-    status: "Повторение"
-    note: "20.12.2026 устное повторение заданий 1–3. Задание 4 выдано, ответов нет. Остальные задания лабы ещё не пройдены."
-  - id: "labs/linux-processes/01-lab"
-    path: "labs/linux-processes/01-lab"
-    order: 56
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-processes"
-    title: "Лаба 01: процессы, продвинутый уровень"
-    summary: "fork/COW, демоны, realtime-сигналы, IPC, gdb/ptrace."
-    status: "Повторение"
-    note: "20.12.2026 Максим повторяет эту лабу. Записей о сдаче заданий нет."
-  - id: "labs/linux-troubleshooting/01-system-cpu-ram"
-    path: "labs/linux-troubleshooting/01-system-cpu-ram"
-    order: 57
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Диагностика CPU и RAM"
-    summary: "Поиск процессов, которые едят процессор и память."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/02-disk-io"
-    path: "labs/linux-troubleshooting/02-disk-io"
-    order: 58
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Диски и ввод-вывод"
-    summary: "Скрытые удалённые файлы и утечки места."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/03-networking"
-    path: "labs/linux-troubleshooting/03-networking"
-    order: 59
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Сеть и порты"
-    summary: "Недоступные сервисы, ss, iptables."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/04-logs-services"
-    path: "labs/linux-troubleshooting/04-logs-services"
-    order: 60
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Логи и службы systemd"
-    summary: "Упавшие сервисы и journalctl."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/05-certificates"
-    path: "labs/linux-troubleshooting/05-certificates"
-    order: 61
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Сертификаты SSL/TLS"
-    summary: "Базовая работа с openssl."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/06-advanced-tracing"
-    path: "labs/linux-troubleshooting/06-advanced-tracing"
-    order: 62
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Трассировка strace"
-    summary: "Системные вызовы проблемного процесса."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/07-network-traffic"
-    path: "labs/linux-troubleshooting/07-network-traffic"
-    order: 63
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Трафик tcpdump"
-    summary: "Съём и разбор сетевого трафика."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/08-audit-users"
-    path: "labs/linux-troubleshooting/08-audit-users"
-    order: 64
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Аудит и пользователи"
-    summary: "auditd и last."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/09-kernel-tuning"
-    path: "labs/linux-troubleshooting/09-kernel-tuning"
-    order: 65
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Тюнинг ядра"
-    summary: "sysctl и лимиты."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/10-dns"
-    path: "labs/linux-troubleshooting/10-dns"
-    order: 66
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "DNS: сеть есть, хост не виден"
-    summary: "hosts, nsswitch, resolvectl."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/11-oom-memory"
-    path: "labs/linux-troubleshooting/11-oom-memory"
-    order: 67
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "OOM и давление памяти"
-    summary: "dmesg, oom_score_adj, pressure."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/12-time-sync"
-    path: "labs/linux-troubleshooting/12-time-sync"
-    order: 68
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Рассинхрон времени"
-    summary: "timedatectl и chrony."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/13-mounts"
-    path: "labs/linux-troubleshooting/13-mounts"
-    order: 69
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Точки монтирования"
-    summary: "busy, readonly, stale NFS."
-    status: "Не начато"
-    note: ""
-  - id: "labs/linux-troubleshooting/14-ulimits-fd"
-    path: "labs/linux-troubleshooting/14-ulimits-fd"
-    order: 70
-    scale: main
-    section: "1. Linux"
-    subsection: "labs/linux-troubleshooting"
-    title: "Too many open files"
-    summary: "ulimit, prlimit, LimitNOFILE."
-    status: "Не начато"
-    note: ""
   - id: "labs/storage/lab01#module-1"
     path: "labs/storage/lab01#module-1"
-    order: 71
+    order: 33
     scale: main
     section: "1. Linux"
     subsection: "labs/storage (рядом с дисками)"
@@ -726,7 +346,7 @@ topics:
     note: ""
   - id: "labs/storage/lab01#module-2"
     path: "labs/storage/lab01#module-2"
-    order: 72
+    order: 34
     scale: main
     section: "1. Linux"
     subsection: "labs/storage (рядом с дисками)"
@@ -736,7 +356,7 @@ topics:
     note: ""
   - id: "labs/storage/lab01#module-3"
     path: "labs/storage/lab01#module-3"
-    order: 73
+    order: 35
     scale: main
     section: "1. Linux"
     subsection: "labs/storage (рядом с дисками)"
@@ -746,7 +366,7 @@ topics:
     note: ""
   - id: "labs/storage/lab01#module-4"
     path: "labs/storage/lab01#module-4"
-    order: 74
+    order: 36
     scale: main
     section: "1. Linux"
     subsection: "labs/storage (рядом с дисками)"
@@ -756,7 +376,7 @@ topics:
     note: ""
   - id: "labs/storage/lab01#module-5"
     path: "labs/storage/lab01#module-5"
-    order: 75
+    order: 37
     scale: main
     section: "1. Linux"
     subsection: "labs/storage (рядом с дисками)"
@@ -766,12 +386,392 @@ topics:
     note: ""
   - id: "labs/storage/lab01#module-6"
     path: "labs/storage/lab01#module-6"
-    order: 76
+    order: 38
     scale: main
     section: "1. Linux"
     subsection: "labs/storage (рядом с дисками)"
     title: "Модуль 6: troubleshooting дисков"
     summary: "Место кончилось, удалённый файл, общая диагностика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/abstract1"
+    path: "labs/linux-basics/networking/abstract1"
+    order: 39
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Конспект по сетям 1"
+    summary: "Вводный конспект: сеть и порты."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab01-routing-dnat"
+    path: "labs/linux-basics/networking/lab01-routing-dnat"
+    order: 40
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Маршрутизация и DNAT"
+    summary: "Статическая маршрутизация и проброс портов."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab02-loadbalancer"
+    path: "labs/linux-basics/networking/lab02-loadbalancer"
+    order: 41
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Балансировка HAProxy"
+    summary: "Балансировка трафика и отказ."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab03-wireguard"
+    path: "labs/linux-basics/networking/lab03-wireguard"
+    order: 42
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "VPN WireGuard"
+    summary: "Защищённые туннели WireGuard."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab04-vlan"
+    path: "labs/linux-basics/networking/lab04-vlan"
+    order: 43
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "VLAN 802.1q"
+    summary: "Тегирование трафика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab05-dns-dhcp"
+    path: "labs/linux-basics/networking/lab05-dns-dhcp"
+    order: 44
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "DNS и DHCP на dnsmasq"
+    summary: "Внутренний DNS и DHCP."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab06-linux-bridge"
+    path: "labs/linux-basics/networking/lab06-linux-bridge"
+    order: 45
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Сетевой мост Linux"
+    summary: "Мосты и изоляция L2."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab07-ip-nftables"
+    path: "labs/linux-basics/networking/lab07-ip-nftables"
+    order: 46
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "iptables и nftables"
+    summary: "Фильтрация трафика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab08-gcp-cloud-nat"
+    path: "labs/linux-basics/networking/lab08-gcp-cloud-nat"
+    order: 47
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Cloud NAT в GCP"
+    summary: "Облачный NAT."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab09-traffic-control"
+    path: "labs/linux-basics/networking/lab09-traffic-control"
+    order: 48
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Traffic Control"
+    summary: "Эмуляция плохой сети."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab10-bgp"
+    path: "labs/linux-basics/networking/lab10-bgp"
+    order: 49
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "BGP с BIRD"
+    summary: "Динамическая маршрутизация."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab11-mini-docker"
+    path: "labs/linux-basics/networking/lab11-mini-docker"
+    order: 50
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Сеть контейнера своими руками"
+    summary: "namespaces, bridge, veth, DNAT."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab12-cni-intro"
+    path: "labs/linux-basics/networking/lab12-cni-intro"
+    order: 51
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Введение в CNI"
+    summary: "Плагины CNI изнутри."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/resource-management"
+    path: "labs/linux-basics/resource-management"
+    order: 52
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics"
+    title: "Управление ресурсами: swap"
+    summary: "Увеличение размера swap."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/lfcs-mock-exam"
+    path: "labs/linux-basics/lfcs-mock-exam"
+    order: 53
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics"
+    title: "Пробный экзамен LFCS"
+    summary: "18 практических задач после терминала."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/linux-screening-prep"
+    path: "labs/linux-basics/linux-screening-prep"
+    order: 54
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics"
+    title: "Подготовка к Linux-скринингу"
+    summary: "Загрузка, systemd, диски и смежные вопросы."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-memory/lab01"
+    path: "labs/linux-memory/lab01"
+    order: 55
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-memory"
+    title: "Память: основы и инциденты"
+    summary: "free, vmstat, pmap, swap, OOM."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-memory/lab02"
+    path: "labs/linux-memory/lab02"
+    order: 56
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-memory"
+    title: "Память: лимиты cgroup v2"
+    summary: "memory.max, memory.high, oom_score_adj."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-memory/lab03"
+    path: "labs/linux-memory/lab03"
+    order: 57
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-memory"
+    title: "Transparent Hugepages и СУБД"
+    summary: "THP, CoW и базы данных."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-cgroups/1.using-cgroup-v2-cpu"
+    path: "labs/linux-cgroups/1.using-cgroup-v2-cpu"
+    order: 58
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-cgroups"
+    title: "cgroup v2: CPU"
+    summary: "Ограничение процессора."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-cgroups/2.using-cgroup-v2-io"
+    path: "labs/linux-cgroups/2.using-cgroup-v2-io"
+    order: 59
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-cgroups"
+    title: "cgroup v2: I/O"
+    summary: "Ограничение скорости записи на диск."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-cgroups/3.using-cgroup-v2-mem"
+    path: "labs/linux-cgroups/3.using-cgroup-v2-mem"
+    order: 60
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-cgroups"
+    title: "cgroup v2: память"
+    summary: "Ограничение оперативной памяти."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-processes/00-basics"
+    path: "labs/linux-processes/00-basics"
+    order: 61
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-processes"
+    title: "Лаба 00: основы процессов"
+    summary: "ps, /proc, дескрипторы, сигналы, systemd, зомби, фон, FIFO, strace, lsof."
+    status: "Повторение"
+    note: "20.12.2026 устное повторение заданий 1–3. Задание 4 выдано, ответов нет. Остальные задания лабы ещё не пройдены."
+  - id: "labs/linux-processes/01-lab"
+    path: "labs/linux-processes/01-lab"
+    order: 62
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-processes"
+    title: "Лаба 01: процессы, продвинутый уровень"
+    summary: "fork/COW, демоны, realtime-сигналы, IPC, gdb/ptrace."
+    status: "Повторение"
+    note: "20.12.2026 Максим повторяет эту лабу. Записей о сдаче заданий нет."
+  - id: "labs/linux-troubleshooting/01-system-cpu-ram"
+    path: "labs/linux-troubleshooting/01-system-cpu-ram"
+    order: 63
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Диагностика CPU и RAM"
+    summary: "Поиск процессов, которые едят процессор и память."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/02-disk-io"
+    path: "labs/linux-troubleshooting/02-disk-io"
+    order: 64
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Диски и ввод-вывод"
+    summary: "Скрытые удалённые файлы и утечки места."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/03-networking"
+    path: "labs/linux-troubleshooting/03-networking"
+    order: 65
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Сеть и порты"
+    summary: "Недоступные сервисы, ss, iptables."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/04-logs-services"
+    path: "labs/linux-troubleshooting/04-logs-services"
+    order: 66
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Логи и службы systemd"
+    summary: "Упавшие сервисы и journalctl."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/05-certificates"
+    path: "labs/linux-troubleshooting/05-certificates"
+    order: 67
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Сертификаты SSL/TLS"
+    summary: "Базовая работа с openssl."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/06-advanced-tracing"
+    path: "labs/linux-troubleshooting/06-advanced-tracing"
+    order: 68
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Трассировка strace"
+    summary: "Системные вызовы проблемного процесса."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/07-network-traffic"
+    path: "labs/linux-troubleshooting/07-network-traffic"
+    order: 69
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Трафик tcpdump"
+    summary: "Съём и разбор сетевого трафика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/08-audit-users"
+    path: "labs/linux-troubleshooting/08-audit-users"
+    order: 70
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Аудит и пользователи"
+    summary: "auditd и last."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/09-kernel-tuning"
+    path: "labs/linux-troubleshooting/09-kernel-tuning"
+    order: 71
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Тюнинг ядра"
+    summary: "sysctl и лимиты."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/10-dns"
+    path: "labs/linux-troubleshooting/10-dns"
+    order: 72
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "DNS: сеть есть, хост не виден"
+    summary: "hosts, nsswitch, resolvectl."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/11-oom-memory"
+    path: "labs/linux-troubleshooting/11-oom-memory"
+    order: 73
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "OOM и давление памяти"
+    summary: "dmesg, oom_score_adj, pressure."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/12-time-sync"
+    path: "labs/linux-troubleshooting/12-time-sync"
+    order: 74
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Рассинхрон времени"
+    summary: "timedatectl и chrony."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/13-mounts"
+    path: "labs/linux-troubleshooting/13-mounts"
+    order: 75
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Точки монтирования"
+    summary: "busy, readonly, stale NFS."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/14-ulimits-fd"
+    path: "labs/linux-troubleshooting/14-ulimits-fd"
+    order: 76
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Too many open files"
+    summary: "ulimit, prlimit, LimitNOFILE."
     status: "Не начато"
     note: ""
   - id: "labs/linux-process-isolation/00-setup"

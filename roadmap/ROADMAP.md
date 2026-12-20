@@ -219,6 +219,38 @@
   - Кратко: MBR, GPT и файловые системы.
   - Статус: Не начато
 
+### labs/storage (рядом с дисками)
+
+- **Модуль 1: procfs, sysfs, I/O scheduler, tmpfs** — `labs/storage/lab01#module-1`
+  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
+  - Кратко: Виртуальные ФС и планировщик ввода-вывода.
+  - Статус: Не начато
+
+- **Модуль 2: разметка, ext4, xfs, fstab** — `labs/storage/lab01#module-2`
+  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
+  - Кратко: GPT, файловые системы и постоянное монтирование.
+  - Статус: Не начато
+
+- **Модуль 3: Btrfs** — `labs/storage/lab01#module-3`
+  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
+  - Кратко: RAID 1 Btrfs, субтома и снапшоты.
+  - Статус: Не начато
+
+- **Модуль 4: RAID mdadm** — `labs/storage/lab01#module-4`
+  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
+  - Кратко: Программный RAID 5 и восстановление.
+  - Статус: Не начато
+
+- **Модуль 5: LVM поверх RAID** — `labs/storage/lab01#module-5`
+  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
+  - Кратко: Тома, расширение, новая группа.
+  - Статус: Не начато
+
+- **Модуль 6: troubleshooting дисков** — `labs/storage/lab01#module-6`
+  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
+  - Кратко: Место кончилось, удалённый файл, общая диагностика.
+  - Статус: Не начато
+
 ### labs/linux-basics / networking
 
 - **Конспект по сетям 1** — `labs/linux-basics/networking/abstract1`
@@ -421,38 +453,6 @@
 - **Too many open files** — `labs/linux-troubleshooting/14-ulimits-fd`
   - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/linux-troubleshooting/14-ulimits-fd
   - Кратко: ulimit, prlimit, LimitNOFILE.
-  - Статус: Не начато
-
-### labs/storage (рядом с дисками)
-
-- **Модуль 1: procfs, sysfs, I/O scheduler, tmpfs** — `labs/storage/lab01#module-1`
-  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
-  - Кратко: Виртуальные ФС и планировщик ввода-вывода.
-  - Статус: Не начато
-
-- **Модуль 2: разметка, ext4, xfs, fstab** — `labs/storage/lab01#module-2`
-  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
-  - Кратко: GPT, файловые системы и постоянное монтирование.
-  - Статус: Не начато
-
-- **Модуль 3: Btrfs** — `labs/storage/lab01#module-3`
-  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
-  - Кратко: RAID 1 Btrfs, субтома и снапшоты.
-  - Статус: Не начато
-
-- **Модуль 4: RAID mdadm** — `labs/storage/lab01#module-4`
-  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
-  - Кратко: Программный RAID 5 и восстановление.
-  - Статус: Не начато
-
-- **Модуль 5: LVM поверх RAID** — `labs/storage/lab01#module-5`
-  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
-  - Кратко: Тома, расширение, новая группа.
-  - Статус: Не начато
-
-- **Модуль 6: troubleshooting дисков** — `labs/storage/lab01#module-6`
-  - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/storage/lab01
-  - Кратко: Место кончилось, удалённый файл, общая диагностика.
   - Статус: Не начато
 
 ## 2. Контейнеры
