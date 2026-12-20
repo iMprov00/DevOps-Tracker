@@ -38,9 +38,33 @@ const state = {
   openHistory: {},
   openExtra: {},
   openPrevious: {},
+  openAchGroups: {},
   data: null,
   loading: false,
 };
+
+const ACHIEVEMENT_GROUPS = [
+  "Количество тем",
+  "Путь",
+  "Linux",
+  "Контейнеры",
+  "Оркестрация",
+  "Данные",
+  "Интеграции",
+  "Автоматизация",
+  "Контрольная точка",
+  "Особые",
+];
+const KNOWN_RULE_TYPES = [
+  "progress_file_contains",
+  "main_passed_at_least",
+  "subsection_all_passed",
+  "topics_have_status",
+  "progress_id_status_contains",
+  "section_all_passed",
+  "topics_all_passed",
+  "main_percent_at_least",
+];
 
 const $ = (id) => document.getElementById(id);
 const isLocal = ["127.0.0.1", "localhost"].includes(location.hostname);
@@ -209,6 +233,18 @@ function groupBySection(topics) {
   return sections;
 }
 
+function mainTopics(ctx) {
+  return ctx.stats.main || [];
+}
+
+function passedCount(list) {
+  return list.filter((topic) => topic.status === "Пройдено").length;
+}
+
+function formatPercent(value) {
+  return `${String(value).replace(".", ",")}%`;
+}
+
 function evaluateRule(rule, ctx) {
   if (!rule || !rule.type) return false;
   if (rule.type === "progress_file_contains") {
@@ -219,19 +255,68 @@ function evaluateRule(rule, ctx) {
     return ctx.stats.passed >= Number(rule.count);
   }
   if (rule.type === "subsection_all_passed") {
-    const list = ctx.stats.main.filter((topic) => topic.subsection === rule.subsection);
+    const list = mainTopics(ctx).filter((topic) => topic.subsection === rule.subsection);
+    return list.length > 0 && list.every((topic) => topic.status === "Пройдено");
+  }
+  if (rule.type === "section_all_passed") {
+    const list = mainTopics(ctx).filter((topic) => topic.section === rule.section);
     return list.length > 0 && list.every((topic) => topic.status === "Пройдено");
   }
   if (rule.type === "topics_have_status") {
     return (rule.ids || []).every((id) => {
-      const topic = ctx.stats.main.find((item) => item.id === id);
+      const topic = mainTopics(ctx).find((item) => item.id === id);
       return topic && topic.status === rule.status;
     });
+  }
+  if (rule.type === "topics_all_passed") {
+    return (rule.ids || []).length > 0 && (rule.ids || []).every((id) => {
+      const topic = mainTopics(ctx).find((item) => item.id === id);
+      return topic && topic.status === "Пройдено";
+    });
+  }
+  if (rule.type === "main_percent_at_least") {
+    if (!ctx.stats.total) return false;
+    return (ctx.stats.passed / ctx.stats.total) * 100 >= Number(rule.percent);
   }
   if (rule.type === "progress_id_status_contains") {
     return ctx.records.some((item) => item.topicId === rule.id && String(item.status).toLowerCase().includes(String(rule.contains).toLowerCase()));
   }
   return false;
+}
+
+function ruleProgress(rule, ctx) {
+  if (!rule || !rule.type) return "";
+  if (rule.type === "main_passed_at_least") {
+    return `${ctx.stats.passed} из ${Number(rule.count)}`;
+  }
+  if (rule.type === "main_percent_at_least") {
+    return `${formatPercent(ctx.stats.percent)} из ${formatPercent(Number(rule.percent))}`;
+  }
+  if (rule.type === "subsection_all_passed") {
+    const list = mainTopics(ctx).filter((topic) => topic.subsection === rule.subsection);
+    return `${passedCount(list)} из ${list.length}`;
+  }
+  if (rule.type === "section_all_passed") {
+    const list = mainTopics(ctx).filter((topic) => topic.section === rule.section);
+    return `${passedCount(list)} из ${list.length}`;
+  }
+  if (rule.type === "topics_all_passed") {
+    const ids = rule.ids || [];
+    const passed = ids.filter((id) => {
+      const topic = mainTopics(ctx).find((item) => item.id === id);
+      return topic && topic.status === "Пройдено";
+    }).length;
+    return `${passed} из ${ids.length}`;
+  }
+  if (rule.type === "topics_have_status") {
+    const ids = rule.ids || [];
+    const matched = ids.filter((id) => {
+      const topic = mainTopics(ctx).find((item) => item.id === id);
+      return topic && topic.status === rule.status;
+    }).length;
+    return `${matched} из ${ids.length}`;
+  }
+  return "";
 }
 
 function usefulItems(items) {
@@ -290,10 +375,16 @@ function buildModel(payload) {
   let achievements = [];
   try {
     const parsed = jsyaml.load(payload.achievementsRaw);
-    achievements = (parsed.achievements || []).map((item) => ({
-      ...item,
-      earned: evaluateRule(item.rule, { stats, records }),
-    }));
+    achievements = (parsed.achievements || []).map((item) => {
+      if (!item.rule || !KNOWN_RULE_TYPES.includes(item.rule.type)) {
+        warnings.push(`У достижения ${item.id || item.title || "без названия"} неизвестный тип условия.`);
+      }
+      return {
+        ...item,
+        earned: evaluateRule(item.rule, { stats, records }),
+        progress: ruleProgress(item.rule, { stats, records }),
+      };
+    });
   } catch (error) {
     warnings.push(`Не удалось прочитать achievements.yaml: ${error.message}`);
   }
@@ -570,25 +661,53 @@ function renderGlossary() {
   }
 }
 
+function achievementCard(item) {
+  const progress = !item.earned && item.progress ? `<p class="ach-progress">${TrackerParse.escapeHtml(item.progress)}</p>` : "";
+  return `
+    <article class="card ach-card ${item.earned ? "earned" : "locked"}">
+      <span class="ach-icon">${TrackerParse.escapeHtml(item.icon || "🏅")}${item.earned ? "" : " 🔒"}</span>
+      <h3>${TrackerParse.escapeHtml(item.title)}</h3>
+      <p>${item.earned ? "Получено" : "Ещё не получено"}</p>
+      ${progress}
+      <p class="hint">${TrackerParse.escapeHtml(item.condition)}</p>
+    </article>
+  `;
+}
+
 function renderAchievements() {
-  const items = [...state.data.achievements].sort((a, b) => Number(b.earned) - Number(a.earned));
+  const items = state.data.achievements;
   const earned = items.filter((item) => item.earned).length;
   const percent = percentOf(earned, items.length);
+  const grouped = new Map();
+  for (const item of items) {
+    const group = item.group || "Особые";
+    if (!grouped.has(group)) grouped.set(group, []);
+    grouped.get(group).push(item);
+  }
+  const groupNames = [
+    ...ACHIEVEMENT_GROUPS.filter((name) => grouped.has(name)),
+    ...[...grouped.keys()].filter((name) => !ACHIEVEMENT_GROUPS.includes(name)),
+  ];
+  if (!Object.keys(state.openAchGroups).length) {
+    for (const name of groupNames) {
+      state.openAchGroups[name] = grouped.get(name).some((item) => item.earned);
+    }
+  }
   $("view").innerHTML = `
     <section class="card">
       <h3>Получено ${earned} из ${items.length}</h3>
       ${progressBar(percent, "Достижения")}
     </section>
-    <section class="ach-grid">
-      ${items.map((item) => `
-        <article class="card ach-card ${item.earned ? "earned" : "locked"}">
-          <span class="ach-icon">${TrackerParse.escapeHtml(item.icon || "🏅")}${item.earned ? "" : " 🔒"}</span>
-          <h3>${TrackerParse.escapeHtml(item.title)}</h3>
-          <p>${item.earned ? "Получено" : "Ещё не получено"}</p>
-          <p class="hint">${TrackerParse.escapeHtml(item.condition)}</p>
-        </article>
-      `).join("")}
-    </section>
+    ${groupNames.map((name) => {
+      const groupItems = [...grouped.get(name)].sort((a, b) => Number(b.earned) - Number(a.earned));
+      const groupEarned = groupItems.filter((item) => item.earned).length;
+      return fold(
+        `ach-group:${name}`,
+        `<span class="fold-title">${TrackerParse.escapeHtml(name)}</span><span class="fold-meta">${groupEarned} из ${groupItems.length}</span>`,
+        `<section class="ach-grid">${groupItems.map(achievementCard).join("")}</section>`,
+        Boolean(state.openAchGroups[name]),
+      );
+    }).join("")}
   `;
 }
 
@@ -645,6 +764,7 @@ function rememberFolds() {
     else if (id.startsWith("history:")) state.openHistory[id.slice(8)] = open;
     else if (id.startsWith("extra:")) state.openExtra[id.slice(6)] = open;
     else if (id.startsWith("prev-item:")) state.openPrevious[`item:${id.slice(10)}`] = open;
+    else if (id.startsWith("ach-group:")) state.openAchGroups[id.slice(10)] = open;
     else if (id.includes("::")) state.openSubs[id] = open;
   });
 }

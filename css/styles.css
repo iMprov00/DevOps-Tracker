@@ -238,6 +238,12 @@ blockquote { margin: 8px 0; padding-left: 10px; border-left: 3px solid var(--acc
 }
 .ach-card.locked { opacity: 0.72; filter: grayscale(0.35); }
 .ach-card.locked .ach-icon { filter: grayscale(1); }
+.ach-progress {
+  margin: 0 0 8px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.fold .ach-grid { margin-top: 4px; }
 .toolbar input, .search-input {
   flex: 1 1 220px;
   border: 1px solid var(--line);
