@@ -15,7 +15,7 @@
 
 ## Процессы
 
-- [`linux-processes-00-basics.md`](linux-processes-00-basics.md) — разобранные задания 1–4 лабы `00-basics`.
+- [`linux-processes-00-basics.md`](linux-processes-00-basics.md) — разобранные задания 1–5 лабы `00-basics`.
 - [`linux-processes-01-lab.md`](linux-processes-01-lab.md) — лаба пока без конспекта: проверка ещё не проходила.
 
 Обе лабы в статусе «Повторение».
