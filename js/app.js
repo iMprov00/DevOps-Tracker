@@ -1,4 +1,4 @@
-/* Программа прогресса: загрузка данных с GitHub и отрисовка экранов. */
+/* Программа прогресса: загрузка данных и отрисовка экранов. */
 
 const REPO = {
   owner: "iMprov00",
@@ -7,41 +7,115 @@ const REPO = {
 };
 
 const REFRESH_MS = 3 * 60 * 1000;
+const STATUS_ICONS = {
+  "Пройдено": "✅",
+  "Пройдено с пробелами": "⚠️",
+  "Повторение": "🔁",
+  "В процессе": "⏳",
+  "Не начато": "⚪",
+};
+const STAT_ICONS = {
+  "Пройдено": "✅",
+  "С пробелами": "⚠️",
+  "Повторение": "🔁",
+  "В процессе": "⏳",
+  "Не начато": "⚪",
+  "Достижения": "🏆",
+  "Последняя запись": "🕒",
+};
+
 const state = {
   view: "home",
   topicFilter: "all",
+  topicQuery: "",
   glossaryQuery: "",
   glossaryLegacy: false,
   selectedTopic: "",
+  openSections: {},
+  openSubs: {},
+  openReview: {},
+  openNotes: {},
+  openHistory: {},
+  openExtra: {},
+  openPrevious: {},
   data: null,
   loading: false,
 };
 
 const $ = (id) => document.getElementById(id);
+const isLocal = ["127.0.0.1", "localhost"].includes(location.hostname);
 
 function rawUrl(path) {
   const encoded = path.split("/").map(encodeURIComponent).join("/");
   return `https://raw.githubusercontent.com/${REPO.owner}/${REPO.name}/${REPO.branch}/${encoded}?t=${Date.now()}`;
 }
 
+function localUrl(path) {
+  const encoded = path.split("/").map(encodeURIComponent).join("/");
+  return `${encoded}?t=${Date.now()}`;
+}
+
 async function fetchText(path) {
+  if (isLocal) {
+    const local = await fetch(localUrl(path), { cache: "no-store" });
+    if (!local.ok) throw new Error(`Не удалось прочитать ${path}`);
+    return local.text();
+  }
   try {
     const response = await fetch(rawUrl(path), { cache: "no-store" });
     if (response.ok) return response.text();
   } catch (error) {
-    // Если GitHub недоступен, ниже пробуем локальную копию рядом со страницей.
+    // Если GitHub недоступен, ниже пробуем файлы рядом со страницей.
   }
-  const local = await fetch(path, { cache: "no-store" });
-  if (!local.ok) throw new Error(`Не удалось прочитать ${path}`);
-  return local.text();
+  const fallback = await fetch(localUrl(path), { cache: "no-store" });
+  if (!fallback.ok) throw new Error(`Не удалось прочитать ${path}`);
+  return fallback.text();
 }
 
-async function fetchTree() {
+async function fetchGithubTree() {
   const url = `https://api.github.com/repos/${REPO.owner}/${REPO.name}/git/trees/${REPO.branch}?recursive=1&t=${Date.now()}`;
   const response = await fetch(url, { cache: "no-store" });
   if (!response.ok) throw new Error("Не удалось получить список файлов репозитория.");
   const json = await response.json();
   return (json.tree || []).filter((item) => item.type === "blob").map((item) => item.path);
+}
+
+async function listLocalDir(dir) {
+  const response = await fetch(`${dir.replace(/\/$/, "")}/?t=${Date.now()}`, { cache: "no-store" });
+  if (!response.ok) throw new Error(`Не удалось прочитать папку ${dir}`);
+  const html = await response.text();
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const files = [];
+  for (const link of doc.querySelectorAll("a")) {
+    const href = link.getAttribute("href") || "";
+    if (!href || href.startsWith("?") || href.startsWith("/") || href === "../") continue;
+    const decoded = decodeURIComponent(href);
+    if (decoded.endsWith("/")) {
+      files.push(...await listLocalDir(`${dir.replace(/\/$/, "")}/${decoded}`));
+    } else {
+      files.push(`${dir.replace(/\/$/, "")}/${decoded}`);
+    }
+  }
+  return files;
+}
+
+async function fetchTree() {
+  if (isLocal) {
+    const [progress, notes] = await Promise.all([
+      listLocalDir("progress"),
+      listLocalDir("konspekty"),
+    ]);
+    return [...progress, ...notes];
+  }
+  try {
+    return await fetchGithubTree();
+  } catch (error) {
+    const [progress, notes] = await Promise.all([
+      listLocalDir("progress"),
+      listLocalDir("konspekty"),
+    ]);
+    return [...progress, ...notes];
+  }
 }
 
 async function mapLimit(items, limit, worker) {
@@ -85,6 +159,11 @@ function statusClass(status) {
     "В процессе": "work",
     "Не начато": "idle",
   }[status] || "warn";
+}
+
+function statusBadge(status) {
+  const icon = STATUS_ICONS[status] || "❔";
+  return `<em class="badge ${statusClass(status)}">${icon} ${TrackerParse.escapeHtml(status || "не указан")}</em>`;
 }
 
 function isPreviousId(id) {
@@ -153,6 +232,10 @@ function evaluateRule(rule, ctx) {
     return ctx.records.some((item) => item.topicId === rule.id && String(item.status).toLowerCase().includes(String(rule.contains).toLowerCase()));
   }
   return false;
+}
+
+function usefulItems(items) {
+  return (items || []).filter((item) => item && !/^нет\.?$/i.test(item) && !/^не указан/i.test(item) && !/^пока нет/i.test(item));
 }
 
 function buildModel(payload) {
@@ -229,6 +312,7 @@ function buildModel(payload) {
     previousItems: TrackerParse.parsePreviousTasks(payload.roadmapMd),
     previousRecords: records.filter((item) => isPreviousId(item.topicId) || String(item.topicField).includes("ранее сданные")),
     updatedAt: barnaulNow(),
+    source: isLocal ? "локальная папка" : "GitHub",
     sections: groupBySection(stats.main),
   };
 }
@@ -264,11 +348,18 @@ function renderWarnings() {
     return;
   }
   box.hidden = false;
-  box.innerHTML = `<details><summary>Есть замечания к данным: ${warnings.length}</summary><ul>${warnings.map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul></details>`;
+  box.innerHTML = `<details><summary>Замечания к данным: ${warnings.length}</summary><ul>${warnings.map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul></details>`;
 }
 
 function progressBar(percent, label) {
   return `<div class="meter" role="img" aria-label="${TrackerParse.escapeHtml(label)}"><span style="width:${Math.max(0, Math.min(100, percent))}%"></span></div>`;
+}
+
+function fold(id, summary, body, open) {
+  return `<details class="fold" data-fold="${TrackerParse.escapeHtml(id)}" ${open ? "open" : ""}>
+    <summary>${summary}</summary>
+    <div class="fold-body">${body}</div>
+  </details>`;
 }
 
 function renderHome() {
@@ -279,29 +370,31 @@ function renderHome() {
     const passed = section.subsections.flatMap((item) => item.topics).filter((topic) => topic.status === "Пройдено").length;
     const total = section.subsections.flatMap((item) => item.topics).length;
     const percent = percentOf(passed, total);
-    return `<article class="card"><h3>${TrackerParse.escapeHtml(section.title)}</h3><p>${passed} из ${total} · ${percent}%</p>${progressBar(percent, section.title)}</article>`;
+    return `<article class="card section-card"><h3>${TrackerParse.escapeHtml(section.title)}</h3><p>${passed} из ${total} · ${percent}%</p>${progressBar(percent, section.title)}</article>`;
   }).join("");
 
   $("view").innerHTML = `
     <section class="hero card">
       <p class="eyebrow">Цель: ${TrackerParse.escapeHtml(state.data.roadmap.goal || "Уверенный Junior DevOps")}</p>
-      <h2>${stats.percent}%</h2>
+      <h2>${String(stats.percent).replace(".", ",")}%</h2>
       <p class="hero-count">Пройдено ${stats.passed} из ${stats.total} тем основной шкалы</p>
       ${progressBar(stats.percent, "Общий прогресс")}
       <p class="hint">В процент входят только темы со статусом «Пройдено». Повторение и пробелы показаны отдельно.</p>
     </section>
     <section class="stats-grid">
-      <article class="card"><span>Пройдено</span><strong>${stats.passed}</strong></article>
-      <article class="card"><span>С пробелами</span><strong>${stats.gaps}</strong></article>
-      <article class="card"><span>Повторение</span><strong>${stats.repeat}</strong></article>
-      <article class="card"><span>В процессе</span><strong>${stats.progress}</strong></article>
-      <article class="card"><span>Не начато</span><strong>${stats.idle}</strong></article>
-      <article class="card"><span>Достижения</span><strong>${earned} из ${achievements.length}</strong></article>
-      <article class="card"><span>Последняя запись</span><strong>${last ? formatDate(last.date) : "нет"}</strong></article>
+      ${[
+        ["Пройдено", stats.passed],
+        ["С пробелами", stats.gaps],
+        ["Повторение", stats.repeat],
+        ["В процессе", stats.progress],
+        ["Не начато", stats.idle],
+        ["Достижения", `${earned} из ${achievements.length}`],
+        ["Последняя запись", last ? formatDate(last.date) : "нет"],
+      ].map(([label, value]) => `<article class="card"><span class="stat-icon">${STAT_ICONS[label]}</span><span class="stat-label">${label}</span><strong>${value}</strong></article>`).join("")}
     </section>
     <section class="card">
       <h3>Где Максим сейчас</h3>
-      ${currentTopics.map((topic) => `<p><button class="linkish" data-open-topic="${TrackerParse.escapeHtml(topic.id)}">${TrackerParse.escapeHtml(topic.title)}</button> — ${TrackerParse.escapeHtml(topic.status)}</p>`).join("") || "<p>Текущие темы не указаны.</p>"}
+      ${currentTopics.map((topic) => `<p>${statusBadge(topic.status)} <button class="linkish" data-open-topic="${TrackerParse.escapeHtml(topic.id)}">${TrackerParse.escapeHtml(topic.title)}</button></p>`).join("") || "<p>Текущие темы не указаны.</p>"}
       <h3>Следующая тема</h3>
       ${nextTopic ? `<p><button class="linkish" data-open-topic="${TrackerParse.escapeHtml(nextTopic.id)}">${TrackerParse.escapeHtml(nextTopic.title)}</button></p><p class="hint">${TrackerParse.escapeHtml(nextTopic.summary || "")}</p>` : "<p>Все темы основной шкалы уже начаты или закрыты.</p>"}
     </section>
@@ -312,32 +405,61 @@ function renderHome() {
   `;
 }
 
-function topicMatchesFilter(topic) {
-  return state.topicFilter === "all" || topic.status === state.topicFilter;
+function topicVisible(topic) {
+  const byStatus = state.topicFilter === "all" || topic.status === state.topicFilter;
+  const query = state.topicQuery.trim().toLowerCase();
+  const byQuery = !query || topic.title.toLowerCase().includes(query) || topic.id.toLowerCase().includes(query);
+  return byStatus && byQuery;
 }
 
 function renderTopics() {
   const filters = ["all", ...TrackerParse.KNOWN_STATUSES];
   const labels = { all: "Все" };
   const selected = state.selectedTopic ? state.data.topicById.get(state.selectedTopic) : null;
+  const currentSection = state.data.currentTopics[0]?.section;
+  if (!Object.keys(state.openSections).length && currentSection) {
+    state.openSections[currentSection] = true;
+  }
+
   const list = state.data.sections.map((section) => {
-    const blocks = section.subsections.map((subsection) => {
-      const topics = subsection.topics.filter(topicMatchesFilter);
+    const subsections = section.subsections.map((subsection) => {
+      const topics = subsection.topics.filter(topicVisible);
       if (!topics.length) return "";
-      return `<div class="subsection"><h4>${TrackerParse.escapeHtml(subsection.title)}</h4>${topics.map((topic) => `
+      const passed = topics.filter((topic) => topic.status === "Пройдено").length;
+      const key = `${section.title}::${subsection.title}`;
+      const open = Boolean(state.openSubs[key]) || Boolean(state.topicQuery);
+      return fold(key, `<span class="fold-title">${TrackerParse.escapeHtml(subsection.title)}</span><span class="fold-meta">${passed}/${topics.length}</span>`, topics.map((topic) => `
         <button class="topic-row" data-open-topic="${TrackerParse.escapeHtml(topic.id)}">
-          <span>${TrackerParse.escapeHtml(topic.title)}</span>
-          <em class="badge ${statusClass(topic.status)}">${TrackerParse.escapeHtml(topic.status)}</em>
-        </button>`).join("")}</div>`;
+          <span>${STATUS_ICONS[topic.status] || "❔"} ${TrackerParse.escapeHtml(topic.title)}</span>
+          ${statusBadge(topic.status)}
+        </button>`).join(""), open);
     }).join("");
-    return blocks ? `<section class="card"><h3>${TrackerParse.escapeHtml(section.title)}</h3>${blocks}</section>` : "";
+    if (!subsections) return "";
+    const topics = section.subsections.flatMap((item) => item.topics).filter(topicVisible);
+    if (!topics.length) return "";
+    const passed = topics.filter((topic) => topic.status === "Пройдено").length;
+    const open = Boolean(state.openSections[section.title]) || Boolean(state.topicQuery);
+    return `<section class="card">${fold(`section:${section.title}`, `<span class="fold-title">${TrackerParse.escapeHtml(section.title)}</span><span class="fold-meta">${passed}/${topics.length} · ${percentOf(passed, topics.length)}%</span>`, subsections, open)}</section>`;
   }).join("");
 
   $("view").innerHTML = `
-    <div class="filters">${filters.map((item) => `<button class="${state.topicFilter === item ? "active" : ""}" data-filter="${item}">${labels[item] || item}</button>`).join("")}</div>
+    <div class="toolbar">
+      <input id="topic-search" class="search-input" type="search" placeholder="Поиск по названию темы" value="${TrackerParse.escapeHtml(state.topicQuery)}">
+    </div>
+    <div class="filters">${filters.map((item) => `<button class="${state.topicFilter === item ? "active" : ""}" data-filter="${item}">${item === "all" ? "Все" : `${STATUS_ICONS[item]} ${item}`}</button>`).join("")}</div>
     ${selected ? renderTopicDetail(selected) : ""}
     ${list || "<p>По этому фильтру тем нет.</p>"}
   `;
+  const input = $("topic-search");
+  if (input) {
+    input.addEventListener("input", () => {
+      state.topicQuery = input.value;
+      renderTopics();
+      const again = $("topic-search");
+      again.focus();
+      again.setSelectionRange(again.value.length, again.value.length);
+    });
+  }
 }
 
 function renderTopicDetail(topic) {
@@ -347,47 +469,76 @@ function renderTopicDetail(topic) {
   return `<article class="card detail">
     <button class="ghost" data-close-topic>Закрыть</button>
     <h3>${TrackerParse.escapeHtml(topic.title)}</h3>
-    <p><em class="badge ${statusClass(topic.status)}">${TrackerParse.escapeHtml(topic.status)}</em></p>
+    <p>${statusBadge(topic.status)}</p>
     <p>${TrackerParse.escapeHtml(topic.summary || "")}</p>
     ${topic.note ? `<p class="hint">${TrackerParse.escapeHtml(topic.note)}</p>` : ""}
     <p class="mono">${TrackerParse.escapeHtml(topic.id)}</p>
     ${url ? `<p><a href="${url}" target="_blank" rel="noopener">Открыть тему в репозитории ментора</a></p>` : "<p class=\"hint\">Отдельной ссылки на репозиторий ментора нет.</p>"}
     <h4>Конспекты</h4>
-    ${notes.length ? notes.map((note) => `<details><summary>${TrackerParse.escapeHtml(note.title)}</summary><div class="md">${TrackerParse.renderMarkdown(note.raw)}</div></details>`).join("") : "<p>Конспекта пока нет.</p>"}
+    ${notes.length ? notes.map((note) => fold(`topic-note:${note.path}`, TrackerParse.escapeHtml(note.title), `<div class="md">${TrackerParse.renderMarkdown(note.raw)}</div>`, false)).join("") : "<p>Конспекта пока нет.</p>"}
     <h4>Записи проверок</h4>
     ${records.length ? records.map(renderRecord).join("") : "<p>Записей по этой теме пока нет.</p>"}
   </article>`;
 }
 
 function renderRecord(record) {
-  return `<details class="record"><summary>${formatDate(record.date)} · ${TrackerParse.escapeHtml(record.title)}</summary>
+  return fold(`record:${record.path}`, `${formatDate(record.date)} · ${TrackerParse.escapeHtml(record.title)}`, `
     <p>Статус в записи: ${TrackerParse.escapeHtml(record.status || "не указан")}</p>
     <p><strong>Что засчитано</strong></p><ul>${(record.credited.length ? record.credited : ["Нет пунктов."]).map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul>
     <p><strong>Что не засчитано</strong></p><ul>${(record.rejected.length ? record.rejected : ["Нет пунктов."]).map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul>
     <p><strong>Слабые места</strong></p><ul>${(record.weak.length ? record.weak : ["Не указаны."]).map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul>
-  </details>`;
+  `, false);
+}
+
+function reviewTopics(status) {
+  return state.data.stats.main.filter((topic) => topic.status === status);
+}
+
+function renderReviewGroup(status) {
+  const topics = reviewTopics(status);
+  return `<section class="card">
+    <h3>${STATUS_ICONS[status]} ${status}: ${topics.length}</h3>
+    ${topics.map((topic) => {
+      const records = recordsForTopic(topic.id);
+      const weak = usefulItems(records.flatMap((record) => record.weak));
+      const rejected = usefulItems(records.flatMap((record) => record.rejected));
+      const open = Boolean(state.openReview[topic.id]);
+      return fold(`review:${topic.id}`, `
+        <span>${STATUS_ICONS[topic.status]}</span>
+        <span class="fold-title">${TrackerParse.escapeHtml(topic.title)}</span>
+        ${statusBadge(topic.status)}
+        <span class="fold-meta">слабые: ${weak.length} · не засчитано: ${rejected.length}</span>
+      `, `
+        <p>${TrackerParse.escapeHtml(topic.summary || "")}</p>
+        <p><strong>Слабые места</strong></p>
+        <ul>${(weak.length ? weak : ["В записях слабые места не указаны."]).map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul>
+        <p><strong>Незасчитанные пункты</strong></p>
+        <ul>${(rejected.length ? rejected : ["Незасчитанные пункты в записях не указаны."]).map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul>
+      `, open);
+    }).join("") || "<p>В этой группе тем нет.</p>"}
+  </section>`;
 }
 
 function renderReview() {
-  const topics = state.data.stats.main.filter((topic) => topic.status === "Пройдено с пробелами" || topic.status === "Повторение");
-  $("view").innerHTML = topics.map((topic) => {
-    const records = recordsForTopic(topic.id);
-    const weak = records.flatMap((record) => record.weak);
-    const rejected = records.flatMap((record) => record.rejected);
-    return `<article class="card">
-      <h3><button class="linkish" data-open-topic="${TrackerParse.escapeHtml(topic.id)}">${TrackerParse.escapeHtml(topic.title)}</button></h3>
-      <p><em class="badge ${statusClass(topic.status)}">${TrackerParse.escapeHtml(topic.status)}</em></p>
-      <p>${TrackerParse.escapeHtml(topic.summary || "")}</p>
-      <p><strong>Слабые места</strong></p>
-      <ul>${(weak.length ? weak : ["В записях слабые места не указаны."]).map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul>
-      <p><strong>Незасчитанные пункты</strong></p>
-      <ul>${(rejected.length ? rejected : ["Незасчитанные пункты в записях не указаны."]).map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul>
-    </article>`;
-  }).join("") || "<p>Тем для повторения сейчас нет.</p>";
+  $("view").innerHTML = `
+    <div class="list-actions">
+      <button type="button" data-review-all="1">Развернуть всё</button>
+      <button type="button" data-review-all="0">Свернуть всё</button>
+    </div>
+    ${renderReviewGroup("Повторение")}
+    ${renderReviewGroup("Пройдено с пробелами")}
+  `;
 }
 
 function noteHaystack(note) {
   return [note.title, note.summary, note.terms.join(" "), note.commands.join(" "), note.raw].join(" ").toLowerCase();
+}
+
+function cleanSummary(text) {
+  return String(text || "")
+    .replace(/Лабораторная:\s*`?[^`\n]+`?/gi, "")
+    .replace(/konspekty\/\S+/gi, "")
+    .trim();
 }
 
 function renderGlossary() {
@@ -400,13 +551,12 @@ function renderGlossary() {
       <button class="${state.glossaryLegacy ? "" : "active"}" data-legacy="0">Основные конспекты</button>
       <button class="${state.glossaryLegacy ? "active" : ""}" data-legacy="1">Ранее, прежний формат</button>
     </div>
-    ${filtered.map((note) => `<article class="card">
-      <h3>${TrackerParse.escapeHtml(note.title)}</h3>
+    ${filtered.map((note) => fold(`note:${note.path}`, `<span class="fold-title">${TrackerParse.escapeHtml(note.title)}</span>`, `
       <p class="hint">${TrackerParse.escapeHtml(note.path)}</p>
-      <p>${TrackerParse.escapeHtml(note.summary || "Краткого абзаца нет, откройте конспект целиком.")}</p>
+      <p>${TrackerParse.escapeHtml(cleanSummary(note.summary) || "Краткого абзаца нет, откройте конспект целиком.")}</p>
       ${note.commands.length ? `<p><strong>Команды:</strong> ${note.commands.slice(0, 8).map((item) => `<code>${TrackerParse.escapeHtml(item)}</code>`).join(" ")}</p>` : ""}
-      <details><summary>Открыть конспект</summary><div class="md">${TrackerParse.renderMarkdown(note.raw)}</div></details>
-    </article>`).join("") || "<p>Ничего не найдено.</p>"}
+      <div class="md">${TrackerParse.renderMarkdown(note.raw)}</div>
+    `, Boolean(state.openNotes[note.path]))).join("") || "<p>Ничего не найдено.</p>"}
   `;
   const input = $("glossary-search");
   if (input) {
@@ -421,13 +571,25 @@ function renderGlossary() {
 }
 
 function renderAchievements() {
-  $("view").innerHTML = state.data.achievements.map((item) => `
-    <article class="card ${item.earned ? "earned" : "locked"}">
-      <h3>${TrackerParse.escapeHtml(item.title)}</h3>
-      <p>${item.earned ? "Получено" : "Ещё не получено"}</p>
-      <p class="hint">${TrackerParse.escapeHtml(item.condition)}</p>
-    </article>
-  `).join("") || "<p>Список достижений пуст.</p>";
+  const items = [...state.data.achievements].sort((a, b) => Number(b.earned) - Number(a.earned));
+  const earned = items.filter((item) => item.earned).length;
+  const percent = percentOf(earned, items.length);
+  $("view").innerHTML = `
+    <section class="card">
+      <h3>Получено ${earned} из ${items.length}</h3>
+      ${progressBar(percent, "Достижения")}
+    </section>
+    <section class="ach-grid">
+      ${items.map((item) => `
+        <article class="card ach-card ${item.earned ? "earned" : "locked"}">
+          <span class="ach-icon">${TrackerParse.escapeHtml(item.icon || "🏅")}${item.earned ? "" : " 🔒"}</span>
+          <h3>${TrackerParse.escapeHtml(item.title)}</h3>
+          <p>${item.earned ? "Получено" : "Ещё не получено"}</p>
+          <p class="hint">${TrackerParse.escapeHtml(item.condition)}</p>
+        </article>
+      `).join("")}
+    </section>
+  `;
 }
 
 function renderExtra() {
@@ -440,7 +602,7 @@ function renderExtra() {
       <p>${stats.additionalPassed} из ${stats.additionalTotal} · ${stats.additionalPercent}%</p>
       ${progressBar(stats.additionalPercent, "Дополнительно")}
     </section>
-    ${topics.map((topic) => `<article class="card"><h3>${TrackerParse.escapeHtml(topic.title)}</h3><p><em class="badge ${statusClass(topic.status)}">${TrackerParse.escapeHtml(topic.status)}</em></p><p>${TrackerParse.escapeHtml(topic.summary || "")}</p></article>`).join("")}
+    ${topics.map((topic) => fold(`extra:${topic.id}`, `<span class="fold-title">${TrackerParse.escapeHtml(topic.title)}</span>${statusBadge(topic.status)}`, `<p>${TrackerParse.escapeHtml(topic.summary || "")}</p>`, Boolean(state.openExtra[topic.id]))).join("")}
   `;
 }
 
@@ -449,9 +611,9 @@ function renderPrevious() {
     <section class="card">
       <h3>Ранее сданные задания</h3>
       <p>Это прошлый формат обучения. Он не влияет на основной процент и не считается сдачей лабораторных ментора.</p>
-      <ul>${state.data.previousItems.map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul>
+      ${state.data.previousItems.map((item, index) => fold(`prev-item:${index}`, `<span class="fold-title">${TrackerParse.escapeHtml(item)}</span>`, `<p>${TrackerParse.escapeHtml(item)}</p>`, Boolean(state.openPrevious[`item:${index}`]))).join("")}
     </section>
-    <section>
+    <section class="card">
       <h3>Записи прошлого трека</h3>
       ${state.data.previousRecords.map(renderRecord).join("") || "<p>Записей нет.</p>"}
     </section>
@@ -459,20 +621,38 @@ function renderPrevious() {
 }
 
 function renderHistory() {
-  $("view").innerHTML = state.data.records.map((record) => `
-    <article class="card">
-      <p class="hint">${formatDate(record.date)} · ${TrackerParse.escapeHtml(record.path)}</p>
-      <h3>${TrackerParse.escapeHtml(record.title)}</h3>
+  $("view").innerHTML = state.data.records.map((record) => fold(
+    `history:${record.path}`,
+    `<span class="fold-title">${formatDate(record.date)} · ${TrackerParse.escapeHtml(record.title)}</span><em class="badge ${statusClass(record.status)}">${TrackerParse.escapeHtml(record.status || "не указан")}</em>`,
+    `
+      <p class="hint">${TrackerParse.escapeHtml(record.path)}</p>
       <p>${TrackerParse.escapeHtml(record.topicId || record.topicField || "идентификатор не указан")}</p>
       <p>Статус в записи: ${TrackerParse.escapeHtml(record.status || "не указан")}</p>
-    </article>
-  `).join("");
+      <p><strong>Что засчитано</strong></p><ul>${(record.credited.length ? record.credited : ["Нет пунктов."]).map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul>
+      <p><strong>Что не засчитано</strong></p><ul>${(record.rejected.length ? record.rejected : ["Нет пунктов."]).map((item) => `<li>${TrackerParse.escapeHtml(item)}</li>`).join("")}</ul>
+    `,
+    Boolean(state.openHistory[record.path]),
+  )).join("");
+}
+
+function rememberFolds() {
+  document.querySelectorAll("[data-fold]").forEach((node) => {
+    const id = node.dataset.fold;
+    const open = node.open;
+    if (id.startsWith("section:")) state.openSections[id.slice(8)] = open;
+    else if (id.startsWith("review:")) state.openReview[id.slice(7)] = open;
+    else if (id.startsWith("note:")) state.openNotes[id.slice(5)] = open;
+    else if (id.startsWith("history:")) state.openHistory[id.slice(8)] = open;
+    else if (id.startsWith("extra:")) state.openExtra[id.slice(6)] = open;
+    else if (id.startsWith("prev-item:")) state.openPrevious[`item:${id.slice(10)}`] = open;
+    else if (id.includes("::")) state.openSubs[id] = open;
+  });
 }
 
 function render() {
   if (!state.data) return;
   renderWarnings();
-  $("updated").textContent = `Обновлено: ${state.data.updatedAt} (Барнаул)`;
+  $("updated").textContent = `Обновлено: ${state.data.updatedAt} (Барнаул) · ${state.data.source}`;
   document.querySelectorAll("[data-view]").forEach((button) => {
     button.classList.toggle("active", button.dataset.view === state.view);
   });
@@ -490,7 +670,7 @@ async function refresh() {
   if (state.loading) return;
   state.loading = true;
   $("refresh").disabled = true;
-  $("status-line").textContent = "Загружаю данные из репозитория…";
+  $("status-line").textContent = isLocal ? "Загружаю данные из локальной папки…" : "Загружаю данные из репозитория…";
   try {
     state.data = await loadData();
     $("status-line").textContent = "";
@@ -518,6 +698,7 @@ function initTheme() {
 document.addEventListener("click", (event) => {
   const viewButton = event.target.closest("[data-view]");
   if (viewButton) {
+    rememberFolds();
     state.view = viewButton.dataset.view;
     render();
     return;
@@ -545,8 +726,21 @@ document.addEventListener("click", (event) => {
   if (legacy) {
     state.glossaryLegacy = legacy.dataset.legacy === "1";
     render();
+    return;
+  }
+  const reviewAll = event.target.closest("[data-review-all]");
+  if (reviewAll) {
+    const open = reviewAll.dataset.reviewAll === "1";
+    state.data.stats.main
+      .filter((topic) => topic.status === "Повторение" || topic.status === "Пройдено с пробелами")
+      .forEach((topic) => { state.openReview[topic.id] = open; });
+    render();
   }
 });
+
+document.addEventListener("toggle", (event) => {
+  if (event.target.matches("[data-fold]")) rememberFolds();
+}, true);
 
 $("refresh").addEventListener("click", refresh);
 $("theme").addEventListener("click", () => {
