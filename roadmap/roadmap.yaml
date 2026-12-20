@@ -1,0 +1,2546 @@
+# Данные роадмапа для будущей программы прогресса.
+goal: "Уверенный Junior DevOps"
+updated: "2026-12-20"
+mentor_repo: "https://github.com/dedanimalfarm/lern"
+mentor_branch: main
+progress:
+  passed: 11
+  total: 231
+  percent: 4.8
+  gaps: 16
+  repeat: 2
+  note: "В процент входят только темы со статусом Пройдено. Повторение и Пройдено с пробелами не считаются полностью пройденными."
+current:
+  - "labs/linux-processes/00-basics"
+  - "labs/linux-processes/01-lab"
+topics:
+  - id: "labs/linux-basics/1.live-in-terminal/0.man-and-help"
+    path: "labs/linux-basics/1.live-in-terminal/0.man-and-help"
+    order: 1
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "Справка: man, --help, help"
+    summary: "Как искать флаги и синтаксис на самой машине."
+    status: "Пройдено с пробелами"
+    note: "Конспект есть. Отдельной записи о полной сдаче упражнений нет. 20.12.2026 Максим сказал, что раздел 1.live-in-terminal пройден."
+  - id: "labs/linux-basics/1.live-in-terminal/1.ls-and-history(wadd)"
+    path: "labs/linux-basics/1.live-in-terminal/1.ls-and-history(wadd)"
+    order: 2
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "ls, виды файлов, шаблоны и история"
+    summary: "Список файлов, glob и история команд. Сертификация The Lord of the LiSt."
+    status: "Пройдено"
+    note: "01.12.2026 сертификация ls 26 из 26 и тема сдана. 07.12.2026 повторная проверка засчитала тему."
+  - id: "labs/linux-basics/1.live-in-terminal/2.wc"
+    path: "labs/linux-basics/1.live-in-terminal/2.wc"
+    order: 3
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "Команда wc"
+    summary: "Подсчёт строк, слов, символов и байт."
+    status: "Пройдено"
+    note: "02.12.2026 упражнения 1–5 и домашка 1–4 приняты. 07.12.2026 тема снова засчитана."
+  - id: "labs/linux-basics/1.live-in-terminal/3.pipe"
+    path: "labs/linux-basics/1.live-in-terminal/3.pipe"
+    order: 4
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "Конвейер pipe"
+    summary: "Передача stdout одной команды на stdin следующей."
+    status: "Пройдено"
+    note: "02.12.2026 упражнения 1–3 и домашка 1–3 приняты. 07.12.2026 тема засчитана после переделки пункта 2."
+  - id: "labs/linux-basics/1.live-in-terminal/4.grep"
+    path: "labs/linux-basics/1.live-in-terminal/4.grep"
+    order: 5
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "Команда grep"
+    summary: "Поиск строк по шаблону."
+    status: "Пройдено"
+    note: "02.12.2026 упражнения 1–9 и домашка 1–4 приняты. 07.12.2026 тема снова засчитана."
+  - id: "labs/linux-basics/1.live-in-terminal/5.echo-and-redirection"
+    path: "labs/linux-basics/1.live-in-terminal/5.echo-and-redirection"
+    order: 6
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "echo и перенаправление"
+    summary: "stdout, stderr, >, >>, 2>&1."
+    status: "Пройдено с пробелами"
+    note: "02.12.2026 тема закрыта не целиком: упражнение 8 и пункты 8–9 домашки не засчитаны."
+  - id: "labs/linux-basics/1.live-in-terminal/6.echo-and-var"
+    path: "labs/linux-basics/1.live-in-terminal/6.echo-and-var"
+    order: 7
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "echo и переменные"
+    summary: "Переменные оболочки, export, профили."
+    status: "Пройдено с пробелами"
+    note: "03.12.2026 пункты 5 и 6 домашки не засчитаны."
+  - id: "labs/linux-basics/1.live-in-terminal/7.mkdir-and-rmdir"
+    path: "labs/linux-basics/1.live-in-terminal/7.mkdir-and-rmdir"
+    order: 8
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "mkdir и rmdir"
+    summary: "Создание и удаление пустых каталогов."
+    status: "Пройдено"
+    note: "03.12.2026 все пункты засчитаны. 07.12.2026 тема снова засчитана."
+  - id: "labs/linux-basics/1.live-in-terminal/8.cp-and-mv"
+    path: "labs/linux-basics/1.live-in-terminal/8.cp-and-mv"
+    order: 9
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "cp и mv"
+    summary: "Копирование, перемещение и переименование."
+    status: "Пройдено"
+    note: "04.12.2026 упражнения 1–4 и домашка 1–3 засчитаны."
+  - id: "labs/linux-basics/1.live-in-terminal/9.cat-and-more"
+    path: "labs/linux-basics/1.live-in-terminal/9.cat-and-more"
+    order: 10
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "cat и more"
+    summary: "Просмотр, создание и склейка файлов."
+    status: "Пройдено"
+    note: "04.12.2026 домашка не сдавалась. 07.12.2026 повторная проверка засчитала тему."
+  - id: "labs/linux-basics/1.live-in-terminal/10.head-and-tail"
+    path: "labs/linux-basics/1.live-in-terminal/10.head-and-tail"
+    order: 11
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "head и tail"
+    summary: "Начало и конец файла."
+    status: "Пройдено"
+    note: "07.12.2026 тема засчитана короткой проверкой."
+  - id: "labs/linux-basics/1.live-in-terminal/11.chmod-and-chown"
+    path: "labs/linux-basics/1.live-in-terminal/11.chmod-and-chown"
+    order: 12
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "chmod и chown"
+    summary: "Права, владелец, umask, SUID/SGID/sticky, ACL."
+    status: "Пройдено с пробелами"
+    note: "04.12.2026 домашка chmod 1–3 принята; упражнения chmod 1–3 не засчитаны; блоки chown и special-acl не сдавались."
+  - id: "labs/linux-basics/1.live-in-terminal/12.find-and-locate"
+    path: "labs/linux-basics/1.live-in-terminal/12.find-and-locate"
+    order: 13
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "find и locate"
+    summary: "Поиск по дереву и по базе locate."
+    status: "Пройдено"
+    note: "05.12.2026 сдача была неполной. 07.12.2026 тема засчитана после переделки."
+  - id: "labs/linux-basics/1.live-in-terminal/13.vi-and-vim"
+    path: "labs/linux-basics/1.live-in-terminal/13.vi-and-vim"
+    order: 14
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "vi и vim"
+    summary: "Базовое редактирование в терминале."
+    status: "Пройдено с пробелами"
+    note: "Отдельной записи о сдаче нет. После темы 23 Максим сказал, что остальное прошёл отдельно. 20.12.2026 сказал, что раздел пройден."
+  - id: "labs/linux-basics/1.live-in-terminal/14.useradd-and-groupadd"
+    path: "labs/linux-basics/1.live-in-terminal/14.useradd-and-groupadd"
+    order: 15
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "useradd, groupadd и sudo"
+    summary: "Пользователи, группы и правила sudoers."
+    status: "Пройдено"
+    note: "06.12.2026 сдача была неполной. 07.12.2026 тема засчитана, включая sudoers."
+  - id: "labs/linux-basics/1.live-in-terminal/15.chattr-and-lsattr"
+    path: "labs/linux-basics/1.live-in-terminal/15.chattr-and-lsattr"
+    order: 16
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "chattr и lsattr"
+    summary: "Атрибуты immutable и append-only."
+    status: "Пройдено с пробелами"
+    note: "06.12.2026 закрыта без сдачи."
+  - id: "labs/linux-basics/1.live-in-terminal/16.stat-and-file"
+    path: "labs/linux-basics/1.live-in-terminal/16.stat-and-file"
+    order: 17
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "stat и file"
+    summary: "Метаданные файла и тип по содержимому."
+    status: "Пройдено с пробелами"
+    note: "06.12.2026 закрыта без практики."
+  - id: "labs/linux-basics/1.live-in-terminal/17.which-type-whereis"
+    path: "labs/linux-basics/1.live-in-terminal/17.which-type-whereis"
+    order: 18
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "which, type и whereis"
+    summary: "Где лежит команда и чем она является для оболочки."
+    status: "Пройдено"
+    note: "06.12.2026 закрыта без заданий. 07.12.2026 тема засчитана."
+  - id: "labs/linux-basics/1.live-in-terminal/18.sed"
+    path: "labs/linux-basics/1.live-in-terminal/18.sed"
+    order: 19
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "Команда sed"
+    summary: "Потоковый редактор: замена, печать, удаление строк."
+    status: "Пройдено с пробелами"
+    note: "06.12.2026 частичная сдача: упражнения 2–5 засчитаны, упражнение 1 не засчитано, упражнения 6–7 и домашка 1–6 не сдавались."
+  - id: "labs/linux-basics/1.live-in-terminal/19.cut-and-paste"
+    path: "labs/linux-basics/1.live-in-terminal/19.cut-and-paste"
+    order: 20
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "cut и paste"
+    summary: "Вырезание полей и склейка строк."
+    status: "Пройдено с пробелами"
+    note: "06.12.2026 закрыта по просьбе без выполнения заданий."
+  - id: "labs/linux-basics/1.live-in-terminal/20.awk"
+    path: "labs/linux-basics/1.live-in-terminal/20.awk"
+    order: 21
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "Команда awk"
+    summary: "Поля, фильтры и простые подсчёты."
+    status: "Пройдено с пробелами"
+    note: "06.12.2026 закрыта по просьбе без выполнения заданий."
+  - id: "labs/linux-basics/1.live-in-terminal/21.less-tail-head"
+    path: "labs/linux-basics/1.live-in-terminal/21.less-tail-head"
+    order: 22
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "less, tail и head"
+    summary: "Постраничный просмотр и края файла."
+    status: "Пройдено с пробелами"
+    note: "06.12.2026 закрыта по просьбе без выполнения заданий."
+  - id: "labs/linux-basics/1.live-in-terminal/22.sort-uniq"
+    path: "labs/linux-basics/1.live-in-terminal/22.sort-uniq"
+    order: 23
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "sort и uniq"
+    summary: "Сортировка и сжатие повторов."
+    status: "Пройдено с пробелами"
+    note: "06.12.2026 закрыта по просьбе без выполнения заданий."
+  - id: "labs/linux-basics/1.live-in-terminal/23.xargs"
+    path: "labs/linux-basics/1.live-in-terminal/23.xargs"
+    order: 24
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "Команда xargs"
+    summary: "Подстановка строк ввода как аргументов команды."
+    status: "Пройдено с пробелами"
+    note: "06.12.2026 упражнение 1 засчитано, упражнение 2 не засчитано, упражнения 3–5 и домашка 1–3 не сдавались."
+  - id: "labs/linux-basics/1.live-in-terminal/24.tr-and-tee"
+    path: "labs/linux-basics/1.live-in-terminal/24.tr-and-tee"
+    order: 25
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "tr и tee"
+    summary: "Замена символов и запись потока сразу на экран и в файл."
+    status: "Пройдено с пробелами"
+    note: "Отдельной записи о сдаче нет. После темы 23 Максим сказал, что остальное прошёл отдельно."
+  - id: "labs/linux-basics/1.live-in-terminal/25.diff-and-md5sum"
+    path: "labs/linux-basics/1.live-in-terminal/25.diff-and-md5sum"
+    order: 26
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "diff и md5sum"
+    summary: "Сравнение файлов и контрольная сумма."
+    status: "Пройдено с пробелами"
+    note: "Отдельной записи о сдаче нет. После темы 23 Максим сказал, что остальное прошёл отдельно."
+  - id: "labs/linux-basics/1.live-in-terminal/26.tar-and-ln"
+    path: "labs/linux-basics/1.live-in-terminal/26.tar-and-ln"
+    order: 27
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / 1.live-in-terminal"
+    title: "tar и ln"
+    summary: "Архивы и ссылки."
+    status: "Пройдено с пробелами"
+    note: "Отдельной записи о сдаче нет. После темы 23 Максим сказал, что остальное прошёл отдельно."
+  - id: "labs/linux-basics/boot"
+    path: "labs/linux-basics/boot"
+    order: 28
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics"
+    title: "Загрузка Linux: UEFI, GRUB, этапы boot"
+    summary: "Процесс загрузки сервера с UEFI."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/disk/base-commands"
+    path: "labs/linux-basics/disk/base-commands"
+    order: 29
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / disk"
+    title: "Диски: mount, umount и LVM"
+    summary: "Базовые команды дисков и логические тома."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/disk/filesystem_recommendations"
+    path: "labs/linux-basics/disk/filesystem_recommendations"
+    order: 30
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / disk"
+    title: "Рекомендации по файловым системам"
+    summary: "Какие ФС советуют для разных задач."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/disk/homework"
+    path: "labs/linux-basics/disk/homework"
+    order: 31
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / disk"
+    title: "Домашка: монтирование, LVM и swap"
+    summary: "Вопросы и практика по дискам."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/disk/homework2"
+    path: "labs/linux-basics/disk/homework2"
+    order: 32
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / disk"
+    title: "Домашка: таблицы разделов и ФС"
+    summary: "MBR, GPT и файловые системы."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/abstract1"
+    path: "labs/linux-basics/networking/abstract1"
+    order: 33
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Конспект по сетям 1"
+    summary: "Вводный конспект: сеть и порты."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab01-routing-dnat"
+    path: "labs/linux-basics/networking/lab01-routing-dnat"
+    order: 34
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Маршрутизация и DNAT"
+    summary: "Статическая маршрутизация и проброс портов."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab02-loadbalancer"
+    path: "labs/linux-basics/networking/lab02-loadbalancer"
+    order: 35
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Балансировка HAProxy"
+    summary: "Балансировка трафика и отказ."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab03-wireguard"
+    path: "labs/linux-basics/networking/lab03-wireguard"
+    order: 36
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "VPN WireGuard"
+    summary: "Защищённые туннели WireGuard."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab04-vlan"
+    path: "labs/linux-basics/networking/lab04-vlan"
+    order: 37
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "VLAN 802.1q"
+    summary: "Тегирование трафика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab05-dns-dhcp"
+    path: "labs/linux-basics/networking/lab05-dns-dhcp"
+    order: 38
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "DNS и DHCP на dnsmasq"
+    summary: "Внутренний DNS и DHCP."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab06-linux-bridge"
+    path: "labs/linux-basics/networking/lab06-linux-bridge"
+    order: 39
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Сетевой мост Linux"
+    summary: "Мосты и изоляция L2."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab07-ip-nftables"
+    path: "labs/linux-basics/networking/lab07-ip-nftables"
+    order: 40
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "iptables и nftables"
+    summary: "Фильтрация трафика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab08-gcp-cloud-nat"
+    path: "labs/linux-basics/networking/lab08-gcp-cloud-nat"
+    order: 41
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Cloud NAT в GCP"
+    summary: "Облачный NAT."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab09-traffic-control"
+    path: "labs/linux-basics/networking/lab09-traffic-control"
+    order: 42
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Traffic Control"
+    summary: "Эмуляция плохой сети."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab10-bgp"
+    path: "labs/linux-basics/networking/lab10-bgp"
+    order: 43
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "BGP с BIRD"
+    summary: "Динамическая маршрутизация."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab11-mini-docker"
+    path: "labs/linux-basics/networking/lab11-mini-docker"
+    order: 44
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Сеть контейнера своими руками"
+    summary: "namespaces, bridge, veth, DNAT."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/networking/lab12-cni-intro"
+    path: "labs/linux-basics/networking/lab12-cni-intro"
+    order: 45
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics / networking"
+    title: "Введение в CNI"
+    summary: "Плагины CNI изнутри."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/resource-management"
+    path: "labs/linux-basics/resource-management"
+    order: 46
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics"
+    title: "Управление ресурсами: swap"
+    summary: "Увеличение размера swap."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/lfcs-mock-exam"
+    path: "labs/linux-basics/lfcs-mock-exam"
+    order: 47
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics"
+    title: "Пробный экзамен LFCS"
+    summary: "18 практических задач после терминала."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-basics/linux-screening-prep"
+    path: "labs/linux-basics/linux-screening-prep"
+    order: 48
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-basics"
+    title: "Подготовка к Linux-скринингу"
+    summary: "Загрузка, systemd, диски и смежные вопросы."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-memory/lab01"
+    path: "labs/linux-memory/lab01"
+    order: 49
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-memory"
+    title: "Память: основы и инциденты"
+    summary: "free, vmstat, pmap, swap, OOM."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-memory/lab02"
+    path: "labs/linux-memory/lab02"
+    order: 50
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-memory"
+    title: "Память: лимиты cgroup v2"
+    summary: "memory.max, memory.high, oom_score_adj."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-memory/lab03"
+    path: "labs/linux-memory/lab03"
+    order: 51
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-memory"
+    title: "Transparent Hugepages и СУБД"
+    summary: "THP, CoW и базы данных."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-cgroups/1.using-cgroup-v2-cpu"
+    path: "labs/linux-cgroups/1.using-cgroup-v2-cpu"
+    order: 52
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-cgroups"
+    title: "cgroup v2: CPU"
+    summary: "Ограничение процессора."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-cgroups/2.using-cgroup-v2-io"
+    path: "labs/linux-cgroups/2.using-cgroup-v2-io"
+    order: 53
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-cgroups"
+    title: "cgroup v2: I/O"
+    summary: "Ограничение скорости записи на диск."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-cgroups/3.using-cgroup-v2-mem"
+    path: "labs/linux-cgroups/3.using-cgroup-v2-mem"
+    order: 54
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-cgroups"
+    title: "cgroup v2: память"
+    summary: "Ограничение оперативной памяти."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-processes/00-basics"
+    path: "labs/linux-processes/00-basics"
+    order: 55
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-processes"
+    title: "Лаба 00: основы процессов"
+    summary: "ps, /proc, дескрипторы, сигналы, systemd, зомби, фон, FIFO, strace, lsof."
+    status: "Повторение"
+    note: "20.12.2026 устное повторение заданий 1–3. Задание 4 выдано, ответов нет. Остальные задания лабы ещё не пройдены."
+  - id: "labs/linux-processes/01-lab"
+    path: "labs/linux-processes/01-lab"
+    order: 56
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-processes"
+    title: "Лаба 01: процессы, продвинутый уровень"
+    summary: "fork/COW, демоны, realtime-сигналы, IPC, gdb/ptrace."
+    status: "Повторение"
+    note: "20.12.2026 Максим повторяет эту лабу. Записей о сдаче заданий нет."
+  - id: "labs/linux-troubleshooting/01-system-cpu-ram"
+    path: "labs/linux-troubleshooting/01-system-cpu-ram"
+    order: 57
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Диагностика CPU и RAM"
+    summary: "Поиск процессов, которые едят процессор и память."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/02-disk-io"
+    path: "labs/linux-troubleshooting/02-disk-io"
+    order: 58
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Диски и ввод-вывод"
+    summary: "Скрытые удалённые файлы и утечки места."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/03-networking"
+    path: "labs/linux-troubleshooting/03-networking"
+    order: 59
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Сеть и порты"
+    summary: "Недоступные сервисы, ss, iptables."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/04-logs-services"
+    path: "labs/linux-troubleshooting/04-logs-services"
+    order: 60
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Логи и службы systemd"
+    summary: "Упавшие сервисы и journalctl."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/05-certificates"
+    path: "labs/linux-troubleshooting/05-certificates"
+    order: 61
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Сертификаты SSL/TLS"
+    summary: "Базовая работа с openssl."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/06-advanced-tracing"
+    path: "labs/linux-troubleshooting/06-advanced-tracing"
+    order: 62
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Трассировка strace"
+    summary: "Системные вызовы проблемного процесса."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/07-network-traffic"
+    path: "labs/linux-troubleshooting/07-network-traffic"
+    order: 63
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Трафик tcpdump"
+    summary: "Съём и разбор сетевого трафика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/08-audit-users"
+    path: "labs/linux-troubleshooting/08-audit-users"
+    order: 64
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Аудит и пользователи"
+    summary: "auditd и last."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/09-kernel-tuning"
+    path: "labs/linux-troubleshooting/09-kernel-tuning"
+    order: 65
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Тюнинг ядра"
+    summary: "sysctl и лимиты."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/10-dns"
+    path: "labs/linux-troubleshooting/10-dns"
+    order: 66
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "DNS: сеть есть, хост не виден"
+    summary: "hosts, nsswitch, resolvectl."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/11-oom-memory"
+    path: "labs/linux-troubleshooting/11-oom-memory"
+    order: 67
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "OOM и давление памяти"
+    summary: "dmesg, oom_score_adj, pressure."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/12-time-sync"
+    path: "labs/linux-troubleshooting/12-time-sync"
+    order: 68
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Рассинхрон времени"
+    summary: "timedatectl и chrony."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/13-mounts"
+    path: "labs/linux-troubleshooting/13-mounts"
+    order: 69
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Точки монтирования"
+    summary: "busy, readonly, stale NFS."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-troubleshooting/14-ulimits-fd"
+    path: "labs/linux-troubleshooting/14-ulimits-fd"
+    order: 70
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/linux-troubleshooting"
+    title: "Too many open files"
+    summary: "ulimit, prlimit, LimitNOFILE."
+    status: "Не начато"
+    note: ""
+  - id: "labs/storage/lab01#module-1"
+    path: "labs/storage/lab01#module-1"
+    order: 71
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/storage (рядом с дисками)"
+    title: "Модуль 1: procfs, sysfs, I/O scheduler, tmpfs"
+    summary: "Виртуальные ФС и планировщик ввода-вывода."
+    status: "Не начато"
+    note: ""
+  - id: "labs/storage/lab01#module-2"
+    path: "labs/storage/lab01#module-2"
+    order: 72
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/storage (рядом с дисками)"
+    title: "Модуль 2: разметка, ext4, xfs, fstab"
+    summary: "GPT, файловые системы и постоянное монтирование."
+    status: "Не начато"
+    note: ""
+  - id: "labs/storage/lab01#module-3"
+    path: "labs/storage/lab01#module-3"
+    order: 73
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/storage (рядом с дисками)"
+    title: "Модуль 3: Btrfs"
+    summary: "RAID 1 Btrfs, субтома и снапшоты."
+    status: "Не начато"
+    note: ""
+  - id: "labs/storage/lab01#module-4"
+    path: "labs/storage/lab01#module-4"
+    order: 74
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/storage (рядом с дисками)"
+    title: "Модуль 4: RAID mdadm"
+    summary: "Программный RAID 5 и восстановление."
+    status: "Не начато"
+    note: ""
+  - id: "labs/storage/lab01#module-5"
+    path: "labs/storage/lab01#module-5"
+    order: 75
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/storage (рядом с дисками)"
+    title: "Модуль 5: LVM поверх RAID"
+    summary: "Тома, расширение, новая группа."
+    status: "Не начато"
+    note: ""
+  - id: "labs/storage/lab01#module-6"
+    path: "labs/storage/lab01#module-6"
+    order: 76
+    scale: main
+    section: "1. Linux"
+    subsection: "labs/storage (рядом с дисками)"
+    title: "Модуль 6: troubleshooting дисков"
+    summary: "Место кончилось, удалённый файл, общая диагностика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/00-setup"
+    path: "labs/linux-process-isolation/00-setup"
+    order: 77
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "Setup и проверка окружения"
+    summary: "Проверка ядра и установка утилит."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/01-chroot"
+    path: "labs/linux-process-isolation/01-chroot"
+    order: 78
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "chroot"
+    summary: "Свой rootfs и изоляция файловой системы."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/02-namespaces"
+    path: "labs/linux-process-isolation/02-namespaces"
+    order: 79
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "namespaces"
+    summary: "UTS, PID, MNT, NET, USER, IPC."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/03-pivot-root"
+    path: "labs/linux-process-isolation/03-pivot-root"
+    order: 80
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "pivot_root"
+    summary: "Безопасная смена корня."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/04-cgroups-v2"
+    path: "labs/linux-process-isolation/04-cgroups-v2"
+    order: 81
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "cgroups v2 в изоляции"
+    summary: "Лимиты CPU, памяти, PIDs."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/05-capabilities"
+    path: "labs/linux-process-isolation/05-capabilities"
+    order: 82
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "capabilities"
+    summary: "Дробление прав root."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/06-seccomp"
+    path: "labs/linux-process-isolation/06-seccomp"
+    order: 83
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "seccomp"
+    summary: "Фильтрация системных вызовов."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/07-apparmor"
+    path: "labs/linux-process-isolation/07-apparmor"
+    order: 84
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "AppArmor"
+    summary: "Мандатный контроль доступа."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/08-overlayfs"
+    path: "labs/linux-process-isolation/08-overlayfs"
+    order: 85
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "OverlayFS"
+    summary: "Слоистая файловая система."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/09-networking"
+    path: "labs/linux-process-isolation/09-networking"
+    order: 86
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "Сеть контейнеров"
+    summary: "veth, bridge, NAT."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/10-rootfs-and-nspawn"
+    path: "labs/linux-process-isolation/10-rootfs-and-nspawn"
+    order: 87
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "rootfs и systemd-nspawn"
+    summary: "Сборка rootfs и нативный runtime."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/11-capstone"
+    path: "labs/linux-process-isolation/11-capstone"
+    order: 88
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "Capstone: свой docker run"
+    summary: "Контейнер из bash на примитивах ядра."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/12-rootless"
+    path: "labs/linux-process-isolation/12-rootless"
+    order: 89
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "Rootless-контейнеры"
+    summary: "user namespace без root."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/13-oci-runc"
+    path: "labs/linux-process-isolation/13-oci-runc"
+    order: 90
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "OCI и runc"
+    summary: "Эталонный рантайм."
+    status: "Не начато"
+    note: ""
+  - id: "labs/linux-process-isolation/14-ebpf"
+    path: "labs/linux-process-isolation/14-ebpf"
+    order: 91
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/linux-process-isolation"
+    title: "eBPF"
+    summary: "Наблюдаемость изоляции."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/00-overview"
+    path: "labs/docker/00-overview"
+    order: 92
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Overview и установка"
+    summary: "Среда и понятия image, container, layer, registry."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/01-basics-cli"
+    path: "labs/docker/01-basics-cli"
+    order: 93
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "CLI и жизненный цикл"
+    summary: "stop и kill, коды выхода, docker events."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/02-images-dockerfile"
+    path: "labs/docker/02-images-dockerfile"
+    order: 94
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Images и Dockerfile"
+    summary: "Сборка образа."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/03-compose"
+    path: "labs/docker/03-compose"
+    order: 95
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Docker Compose"
+    summary: "Несколько контейнеров вместе."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/04-storage"
+    path: "labs/docker/04-storage"
+    order: 96
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Storage"
+    summary: "volumes, bind mounts, tmpfs."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/05-networking"
+    path: "labs/docker/05-networking"
+    order: 97
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Networking"
+    summary: "bridge, DNS, порты."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/06-debug-troubleshooting"
+    path: "labs/docker/06-debug-troubleshooting"
+    order: 98
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Debug и troubleshooting"
+    summary: "Коды выхода и диагностика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/07-security"
+    path: "labs/docker/07-security"
+    order: 99
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Security и hardening"
+    summary: "non-root, read-only, capabilities."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/08-build-advanced"
+    path: "labs/docker/08-build-advanced"
+    order: 100
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Advanced build"
+    summary: "multi-stage, buildx, cache."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/09-registry-release"
+    path: "labs/docker/09-registry-release"
+    order: 101
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Registry и release"
+    summary: "Теги, digest, релизы."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/10-operations-observability"
+    path: "labs/docker/10-operations-observability"
+    order: 102
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Operations и observability"
+    summary: "Лимиты, логи, Prometheus, Grafana."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/11-production-patterns"
+    path: "labs/docker/11-production-patterns"
+    order: 103
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Production patterns"
+    summary: "blue/green, rollback, nginx proxy."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/12-capstone-projects"
+    path: "labs/docker/12-capstone-projects"
+    order: 104
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Capstone проекты"
+    summary: "Финальные проекты курса Docker."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/13-cicd-github-actions"
+    path: "labs/docker/13-cicd-github-actions"
+    order: 105
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "CI/CD: GitLab CI/CD + Container Registry"
+    summary: "Сборка и публикация образа из CI."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/14-docker-init-devcontainers"
+    path: "labs/docker/14-docker-init-devcontainers"
+    order: 106
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Docker Init и Dev Containers"
+    summary: "Старт проекта и среда разработки."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/15-dind-testcontainers"
+    path: "labs/docker/15-dind-testcontainers"
+    order: 107
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Docker in Docker и Testcontainers"
+    summary: "Docker внутри Docker и тесты."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/16-docker-to-kubernetes"
+    path: "labs/docker/16-docker-to-kubernetes"
+    order: 108
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Мост Docker → Kubernetes"
+    summary: "Переход от контейнера к кластеру."
+    status: "Не начато"
+    note: ""
+  - id: "labs/docker/challenges"
+    path: "labs/docker/challenges"
+    order: 109
+    scale: main
+    section: "2. Контейнеры"
+    subsection: "labs/docker"
+    title: "Mini Challenges"
+    summary: "Короткие дополнительные задачи Docker."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/01-kubectl-basics"
+    path: "labs/kubernetes/modules/01-kubectl-basics"
+    order: 110
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Основы kubectl"
+    summary: "API, контексты, namespaces, диагностика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/02-pods-lifecycle"
+    path: "labs/kubernetes/modules/02-pods-lifecycle"
+    order: 111
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Жизненный цикл Pod"
+    summary: "init, probes, QoS/OOM."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/03-workloads"
+    path: "labs/kubernetes/modules/03-workloads"
+    order: 112
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Workload-контроллеры"
+    summary: "Deployment, Job, CronJob, DaemonSet, StatefulSet."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/04-networking"
+    path: "labs/kubernetes/modules/04-networking"
+    order: 113
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Сеть в Kubernetes"
+    summary: "Service, DNS, Ingress, NetworkPolicy."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/05-storage"
+    path: "labs/kubernetes/modules/05-storage"
+    order: 114
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Хранилище"
+    summary: "volumes, PV/PVC, StatefulSet."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/06-scheduling"
+    path: "labs/kubernetes/modules/06-scheduling"
+    order: 115
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Планирование подов"
+    summary: "nodeSelector, taints, affinity, quotas."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/07-config-security"
+    path: "labs/kubernetes/modules/07-config-security"
+    order: 116
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Конфигурация и безопасность"
+    summary: "ConfigMap, Secret, RBAC."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/08-observability"
+    path: "labs/kubernetes/modules/08-observability"
+    order: 117
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Наблюдаемость"
+    summary: "events, logs, metrics."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/09-helm-gitops"
+    path: "labs/kubernetes/modules/09-helm-gitops"
+    order: 118
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Helm и GitOps"
+    summary: "Helm chart и Argo CD."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/10-kubeadm-admin"
+    path: "labs/kubernetes/modules/10-kubeadm-admin"
+    order: 119
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Администрирование kubeadm"
+    summary: "cordon, drain, сертификаты."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/11-autoscaling"
+    path: "labs/kubernetes/modules/11-autoscaling"
+    order: 120
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Автомасштабирование"
+    summary: "HPA, VPA, Cluster Autoscaler."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/12-resource-management"
+    path: "labs/kubernetes/modules/12-resource-management"
+    order: 121
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Управление ресурсами"
+    summary: "QoS, PriorityClass, limits."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/13-resilience"
+    path: "labs/kubernetes/modules/13-resilience"
+    order: 122
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Отказоустойчивость"
+    summary: "topologySpread, PDB."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/14-pod-security-admission"
+    path: "labs/kubernetes/modules/14-pod-security-admission"
+    order: 123
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Pod Security Admission"
+    summary: "PSA и политики."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/15-network-policy-enforced"
+    path: "labs/kubernetes/modules/15-network-policy-enforced"
+    order: 124
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "NetworkPolicy с enforcement"
+    summary: "Микросегментация."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/16-secrets-management"
+    path: "labs/kubernetes/modules/16-secrets-management"
+    order: 125
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Секреты"
+    summary: "Шифрование, Sealed Secrets, Vault."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/17-metrics-alerting"
+    path: "labs/kubernetes/modules/17-metrics-alerting"
+    order: 126
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Метрики и алертинг"
+    summary: "Prometheus, Grafana, Alertmanager."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/18-centralized-logging"
+    path: "labs/kubernetes/modules/18-centralized-logging"
+    order: 127
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Централизованные логи"
+    summary: "Loki, Promtail, LogQL."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/19-crd-operators"
+    path: "labs/kubernetes/modules/19-crd-operators"
+    order: 128
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "CRD и операторы"
+    summary: "Расширение API Kubernetes."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/20-batch-workflows"
+    path: "labs/kubernetes/modules/20-batch-workflows"
+    order: 129
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Батч-нагрузки"
+    summary: "Job и CronJob."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/21-stateful-systems"
+    path: "labs/kubernetes/modules/21-stateful-systems"
+    order: 130
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Stateful-системы"
+    summary: "CloudNativePG."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/22-ingress-tls"
+    path: "labs/kubernetes/modules/22-ingress-tls"
+    order: 131
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Ingress и TLS"
+    summary: "HTTPS и cert-manager."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/23-gateway-api"
+    path: "labs/kubernetes/modules/23-gateway-api"
+    order: 132
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Gateway API"
+    summary: "Новая модель входа трафика."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/24-progressive-delivery"
+    path: "labs/kubernetes/modules/24-progressive-delivery"
+    order: 133
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Progressive Delivery"
+    summary: "Canary и Blue/Green."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/25-gitops-at-scale"
+    path: "labs/kubernetes/modules/25-gitops-at-scale"
+    order: 134
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "GitOps на масштабе"
+    summary: "Kustomize, ApplicationSet."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/28-cost-multitenancy"
+    path: "labs/kubernetes/modules/28-cost-multitenancy"
+    order: 135
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Multi-tenancy и стоимость"
+    summary: "HNC, vcluster, FinOps."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/29-pod-lifecycle-v2"
+    path: "labs/kubernetes/modules/29-pod-lifecycle-v2"
+    order: 136
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Жизненный цикл пода v2"
+    summary: "sidecars, resize."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/modules/30-tracing-otel"
+    path: "labs/kubernetes/modules/30-tracing-otel"
+    order: 137
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / modules"
+    title: "Трейсинг OpenTelemetry"
+    summary: "Tempo и связь с логами."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/projects/project-a-platform-namespace"
+    path: "labs/kubernetes/projects/project-a-platform-namespace"
+    order: 138
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / projects"
+    title: "Project A: Platform Namespace"
+    summary: "Платформенный namespace."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/projects/project-b-stateful-service"
+    path: "labs/kubernetes/projects/project-b-stateful-service"
+    order: 139
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / projects"
+    title: "Project B: Stateful Service"
+    summary: "Сервис с состоянием, Redis."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/projects/project-c-broken-cluster-lab"
+    path: "labs/kubernetes/projects/project-c-broken-cluster-lab"
+    order: 140
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / projects"
+    title: "Project C: Incident Response"
+    summary: "Диагностика сломанного кластера."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/projects/project-d-production-readiness"
+    path: "labs/kubernetes/projects/project-d-production-readiness"
+    order: 141
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / projects"
+    title: "Project D: Production Readiness"
+    summary: "Аудит готовности к проду."
+    status: "Не начато"
+    note: ""
+  - id: "labs/kubernetes/projects/project-e-secure-platform"
+    path: "labs/kubernetes/projects/project-e-secure-platform"
+    order: 142
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/kubernetes / projects"
+    title: "Project E: Secure Platform"
+    summary: "Защищённая мульти-тенант платформа."
+    status: "Не начато"
+    note: ""
+  - id: "labs/helm/1.first-helm3-lab"
+    path: "labs/helm/1.first-helm3-lab"
+    order: 143
+    scale: main
+    section: "3. Оркестрация"
+    subsection: "labs/helm"
+    title: "Первая лаба Helm 3"
+    summary: "Деплой приложения в Kubernetes через Helm 3."
+    status: "Не начато"
+    note: ""
+  - id: "labs/sql-basics/modules/01-basic-select"
+    path: "labs/sql-basics/modules/01-basic-select"
+    order: 144
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/sql-basics"
+    title: "SELECT"
+    summary: "Выборка, WHERE, ORDER BY, LIMIT."
+    status: "Не начато"
+    note: ""
+  - id: "labs/sql-basics/modules/02-joins"
+    path: "labs/sql-basics/modules/02-joins"
+    order: 145
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/sql-basics"
+    title: "JOIN"
+    summary: "INNER JOIN и LEFT JOIN."
+    status: "Не начато"
+    note: ""
+  - id: "labs/sql-basics/modules/03-aggregations"
+    path: "labs/sql-basics/modules/03-aggregations"
+    order: 146
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/sql-basics"
+    title: "Агрегация"
+    summary: "COUNT, SUM, AVG, GROUP BY, HAVING."
+    status: "Не начато"
+    note: ""
+  - id: "labs/sql-basics/modules/04-dml"
+    path: "labs/sql-basics/modules/04-dml"
+    order: 147
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/sql-basics"
+    title: "DML"
+    summary: "INSERT, UPDATE, DELETE."
+    status: "Не начато"
+    note: ""
+  - id: "labs/sql-basics/modules/05-indexes"
+    path: "labs/sql-basics/modules/05-indexes"
+    order: 148
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/sql-basics"
+    title: "Индексы"
+    summary: "EXPLAIN и CREATE INDEX."
+    status: "Не начато"
+    note: ""
+  - id: "labs/sql-basics/modules/06-backups"
+    path: "labs/sql-basics/modules/06-backups"
+    order: 149
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/sql-basics"
+    title: "Бэкапы SQL"
+    summary: "pg_dump и pg_restore."
+    status: "Не начато"
+    note: ""
+  - id: "labs/sql-basics/modules/07-roles-and-permissions"
+    path: "labs/sql-basics/modules/07-roles-and-permissions"
+    order: 150
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/sql-basics"
+    title: "Роли и права"
+    summary: "Управление доступом."
+    status: "Не начато"
+    note: ""
+  - id: "labs/sql-basics/modules/08-cte-and-views"
+    path: "labs/sql-basics/modules/08-cte-and-views"
+    order: 151
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/sql-basics"
+    title: "CTE и представления"
+    summary: "Продвинутые выборки."
+    status: "Не начато"
+    note: ""
+  - id: "labs/postgresql/modules/01-install-and-config"
+    path: "labs/postgresql/modules/01-install-and-config"
+    order: 152
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/postgresql"
+    title: "Установка PostgreSQL"
+    summary: "postgresql.conf, pg_hba.conf, служба."
+    status: "Не начато"
+    note: ""
+  - id: "labs/postgresql/modules/02-users-roles"
+    path: "labs/postgresql/modules/02-users-roles"
+    order: 153
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/postgresql"
+    title: "Пользователи и роли"
+    summary: "GRANT и REVOKE."
+    status: "Не начато"
+    note: ""
+  - id: "labs/postgresql/modules/03-backup-restore"
+    path: "labs/postgresql/modules/03-backup-restore"
+    order: 154
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/postgresql"
+    title: "Бэкап и восстановление"
+    summary: "pg_dump, pg_restore."
+    status: "Не начато"
+    note: ""
+  - id: "labs/postgresql/modules/04-maintenance"
+    path: "labs/postgresql/modules/04-maintenance"
+    order: 155
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/postgresql"
+    title: "Обслуживание"
+    summary: "VACUUM, ANALYZE."
+    status: "Не начато"
+    note: ""
+  - id: "labs/postgresql/modules/05-advanced-tuning"
+    path: "labs/postgresql/modules/05-advanced-tuning"
+    order: 156
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/postgresql"
+    title: "Тюнинг"
+    summary: "postgresql.conf и pgbench."
+    status: "Не начато"
+    note: ""
+  - id: "labs/postgresql/modules/06-connection-pooling"
+    path: "labs/postgresql/modules/06-connection-pooling"
+    order: 157
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/postgresql"
+    title: "Пулинг соединений"
+    summary: "PgBouncer, Odyssey."
+    status: "Не начато"
+    note: ""
+  - id: "labs/postgresql/modules/07-streaming-replication"
+    path: "labs/postgresql/modules/07-streaming-replication"
+    order: 158
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/postgresql"
+    title: "Потоковая репликация"
+    summary: "Primary и replica, WAL."
+    status: "Не начато"
+    note: ""
+  - id: "labs/postgresql/modules/08-high-availability"
+    path: "labs/postgresql/modules/08-high-availability"
+    order: 159
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/postgresql"
+    title: "Высокая доступность"
+    summary: "Patroni."
+    status: "Не начато"
+    note: ""
+  - id: "labs/postgresql/modules/09-monitoring-alerting"
+    path: "labs/postgresql/modules/09-monitoring-alerting"
+    order: 160
+    scale: main
+    section: "4. Данные"
+    subsection: "labs/postgresql"
+    title: "Мониторинг PostgreSQL"
+    summary: "postgres_exporter, Prometheus, Grafana."
+    status: "Не начато"
+    note: ""
+  - id: "labs/api/modules/01-http-basics"
+    path: "labs/api/modules/01-http-basics"
+    order: 161
+    scale: main
+    section: "5. Интеграции"
+    subsection: "labs/api"
+    title: "HTTP и curl"
+    summary: "Запрос, методы, коды, заголовки."
+    status: "Не начато"
+    note: ""
+  - id: "labs/api/modules/02-json-jq"
+    path: "labs/api/modules/02-json-jq"
+    order: 162
+    scale: main
+    section: "5. Интеграции"
+    subsection: "labs/api"
+    title: "JSON и jq"
+    summary: "Синтаксис JSON и фильтры jq."
+    status: "Не начато"
+    note: ""
+  - id: "labs/api/modules/03-rest-api-docs"
+    path: "labs/api/modules/03-rest-api-docs"
+    order: 163
+    scale: main
+    section: "5. Интеграции"
+    subsection: "labs/api"
+    title: "REST и документация"
+    summary: "CRUD и чтение OpenAPI."
+    status: "Не начато"
+    note: ""
+  - id: "labs/api/modules/04-postman"
+    path: "labs/api/modules/04-postman"
+    order: 164
+    scale: main
+    section: "5. Интеграции"
+    subsection: "labs/api"
+    title: "Postman"
+    summary: "Коллекции, environment, тесты."
+    status: "Не начато"
+    note: ""
+  - id: "labs/api/modules/05-auth"
+    path: "labs/api/modules/05-auth"
+    order: 165
+    scale: main
+    section: "5. Интеграции"
+    subsection: "labs/api"
+    title: "Аутентификация"
+    summary: "API key, Basic, JWT."
+    status: "Не начато"
+    note: ""
+  - id: "labs/api/modules/06-integrations-troubleshooting"
+    path: "labs/api/modules/06-integrations-troubleshooting"
+    order: 166
+    scale: main
+    section: "5. Интеграции"
+    subsection: "labs/api"
+    title: "Интеграции и разбор сбоев"
+    summary: "Вебхуки и инциденты."
+    status: "Не начато"
+    note: ""
+  - id: "labs/api/modules/07-jira-capstone"
+    path: "labs/api/modules/07-jira-capstone"
+    order: 167
+    scale: main
+    section: "5. Интеграции"
+    subsection: "labs/api"
+    title: "Capstone: Jira Service Management"
+    summary: "Реальный SaaS API."
+    status: "Не начато"
+    note: ""
+  - id: "labs/api/modules/08-network-tls-5xx"
+    path: "labs/api/modules/08-network-tls-5xx"
+    order: 168
+    scale: main
+    section: "5. Интеграции"
+    subsection: "labs/api"
+    title: "Сеть, TLS, 5xx"
+    summary: "Сертификаты, 502/503/504, CORS."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/1.easy-playbook"
+    path: "labs/ansible/1.easy-playbook"
+    order: 169
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Простой playbook: веб-сервер"
+    summary: "Первый playbook."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/2.multiline-string-handling"
+    path: "labs/ansible/2.multiline-string-handling"
+    order: 170
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Многострочные строки"
+    summary: "Работа с многострочным текстом."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/3.ansible-lab-nginx-tls-with-questions"
+    path: "labs/ansible/3.ansible-lab-nginx-tls-with-questions"
+    order: 171
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Nginx с TLS"
+    summary: "Настройка Nginx и TLS."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/4.ansible-inventory"
+    path: "labs/ansible/4.ansible-inventory"
+    order: 172
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Inventory"
+    summary: "Список управляемых хостов."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/5.ansible-vars-lab"
+    path: "labs/ansible/5.ansible-vars-lab"
+    order: 173
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Переменные и факты"
+    summary: "vars и facts."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/6.ansible-vars-lab-2"
+    path: "labs/ansible/6.ansible-vars-lab-2"
+    order: 174
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Переменные, часть 2"
+    summary: "Ещё практика переменных."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/7.ansible-debug-lab"
+    path: "labs/ansible/7.ansible-debug-lab"
+    order: 175
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Отладка сценариев"
+    summary: "debug."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/8.ansible-debug-lab-2"
+    path: "labs/ansible/8.ansible-debug-lab-2"
+    order: 176
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Отладка, часть 2"
+    summary: "Теги, синтаксис, изменения файлов."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/9.ansible-roles-lab"
+    path: "labs/ansible/9.ansible-roles-lab"
+    order: 177
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Роли"
+    summary: "Масштабирование через роли."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/10.ansible-advanced-roles-lab"
+    path: "labs/ansible/10.ansible-advanced-roles-lab"
+    order: 178
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Продвинутые роли"
+    summary: "Расширенные роли."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/11.ansible-complex-scenarios-lab"
+    path: "labs/ansible/11.ansible-complex-scenarios-lab"
+    order: 179
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Сложные сценарии"
+    summary: "Комплексные playbook."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/12.ansible-hosts-tasks-handlers-lab"
+    path: "labs/ansible/12.ansible-hosts-tasks-handlers-lab"
+    order: 180
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Хосты, задачи и handlers"
+    summary: "Управление хостами и обработчиками."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/13.ansible-dockerfile-lab"
+    path: "labs/ansible/13.ansible-dockerfile-lab"
+    order: 181
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Dockerfile через Ansible"
+    summary: "Сборка образа."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/14.ansible-docker-compose-lab"
+    path: "labs/ansible/14.ansible-docker-compose-lab"
+    order: 182
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "docker-compose через Ansible"
+    summary: "Первый compose-сценарий."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/15.ansible-docker-compose-lab-2"
+    path: "labs/ansible/15.ansible-docker-compose-lab-2"
+    order: 183
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "docker-compose, часть 2"
+    summary: "Продолжение compose."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/16.ansible-docker-compose-lab-3"
+    path: "labs/ansible/16.ansible-docker-compose-lab-3"
+    order: 184
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "docker-compose, часть 3"
+    summary: "Ещё compose."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/17.ansible-molecule-lab1"
+    path: "labs/ansible/17.ansible-molecule-lab1"
+    order: 185
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Molecule"
+    summary: "Тестирование ролей."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/18.ansible-static-analysis-lab"
+    path: "labs/ansible/18.ansible-static-analysis-lab"
+    order: 186
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Статический анализ"
+    summary: "Проверка кода Ansible."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/19.ansible-static-analysis-lab"
+    path: "labs/ansible/19.ansible-static-analysis-lab"
+    order: 187
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Верификаторы Molecule"
+    summary: "Проверки через Molecule."
+    status: "Не начато"
+    note: ""
+  - id: "labs/ansible/20.ansible-comprehensive-assignment-lab"
+    path: "labs/ansible/20.ansible-comprehensive-assignment-lab"
+    order: 188
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/ansible"
+    title: "Комплексное задание"
+    summary: "Повторение Ansible и Molecule."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/3.git_branching/1.git_branching_lab"
+    path: "labs/git/3.git_branching/1.git_branching_lab"
+    order: 189
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Ветвление в Git"
+    summary: "Ветвление в Git."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/3.git_branching/2.git_branching_and_merging_lab"
+    path: "labs/git/3.git_branching/2.git_branching_and_merging_lab"
+    order: 190
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Ветвление и слияние"
+    summary: "Ветвление и слияние."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/3.git_branching/3.git_branch_management_lab"
+    path: "labs/git/3.git_branching/3.git_branch_management_lab"
+    order: 191
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Управление ветками"
+    summary: "Управление ветками."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/3.git_branching/4.git_branching_workflows_lab"
+    path: "labs/git/3.git_branching/4.git_branching_workflows_lab"
+    order: 192
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Работа с ветками"
+    summary: "Работа с ветками."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/3.git_branching/5.git_remote_branches_lab"
+    path: "labs/git/3.git_branching/5.git_remote_branches_lab"
+    order: 193
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Удалённые ветки"
+    summary: "Удалённые ветки."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/3.git_branching/6.git_rebase_lab"
+    path: "labs/git/3.git_branching/6.git_rebase_lab"
+    order: 194
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Перебазирование"
+    summary: "Перебазирование."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/4.git_on_the_server/1.git_protocols_lab"
+    path: "labs/git/4.git_on_the_server/1.git_protocols_lab"
+    order: 195
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Протоколы Git"
+    summary: "Протоколы Git."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/4.git_on_the_server/2.git_server_installation_lab"
+    path: "labs/git/4.git_on_the_server/2.git_server_installation_lab"
+    order: 196
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Установка Git на сервер"
+    summary: "Установка Git на сервер."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/4.git_on_the_server/3.git_ssh_key_generation_lab"
+    path: "labs/git/4.git_on_the_server/3.git_ssh_key_generation_lab"
+    order: 197
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "SSH-ключ для Git"
+    summary: "SSH-ключ для Git."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/4.git_on_the_server/4.git_server_setup_lab"
+    path: "labs/git/4.git_on_the_server/4.git_server_setup_lab"
+    order: 198
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Настройка сервера Git"
+    summary: "Настройка сервера Git."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/4.git_on_the_server/5.git_daemon_lab"
+    path: "labs/git/4.git_on_the_server/5.git_daemon_lab"
+    order: 199
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Git-демон"
+    summary: "Git-демон."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/4.git_on_the_server/6.git_smart_http_lab"
+    path: "labs/git/4.git_on_the_server/6.git_smart_http_lab"
+    order: 200
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Smart HTTP"
+    summary: "Smart HTTP."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/4.git_on_the_server/7.git_web_lab"
+    path: "labs/git/4.git_on_the_server/7.git_web_lab"
+    order: 201
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "GitWeb"
+    summary: "GitWeb."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/4.git_on_the_server/8.gitlab_lab"
+    path: "labs/git/4.git_on_the_server/8.gitlab_lab"
+    order: 202
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "GitLab"
+    summary: "GitLab."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/1.git_revision_selection"
+    path: "labs/git/7.git_tools/1.git_revision_selection"
+    order: 203
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Выбор ревизии"
+    summary: "Выбор ревизии."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/2.git_interactive_staging"
+    path: "labs/git/7.git_tools/2.git_interactive_staging"
+    order: 204
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Интерактивное индексирование"
+    summary: "Интерактивное индексирование."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/3.git_stash_and_clean_lab"
+    path: "labs/git/7.git_tools/3.git_stash_and_clean_lab"
+    order: 205
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "stash и clean"
+    summary: "stash и clean."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/4.git_signing_lab"
+    path: "labs/git/7.git_tools/4.git_signing_lab"
+    order: 206
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Подпись в Git"
+    summary: "Подпись в Git."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/5.git_searching"
+    path: "labs/git/7.git_tools/5.git_searching"
+    order: 207
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Поиск"
+    summary: "Поиск."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/6.git_interactive_indexing"
+    path: "labs/git/7.git_tools/6.git_interactive_indexing"
+    order: 208
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Интерактивное индексирование, продолжение"
+    summary: "Интерактивное индексирование, продолжение."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/7.git_reset_lab"
+    path: "labs/git/7.git_tools/7.git_reset_lab"
+    order: 209
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "reset"
+    summary: "reset."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/8.git_advanced-merging"
+    path: "labs/git/7.git_tools/8.git_advanced-merging"
+    order: 210
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Продвинутое слияние"
+    summary: "Продвинутое слияние."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/9.git_rerere"
+    path: "labs/git/7.git_tools/9.git_rerere"
+    order: 211
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "rerere"
+    summary: "rerere."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/10.git_debugging_with_git"
+    path: "labs/git/7.git_tools/10.git_debugging_with_git"
+    order: 212
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Поиск ошибок с помощью Git"
+    summary: "Поиск ошибок с помощью Git."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/11.git_submodules"
+    path: "labs/git/7.git_tools/11.git_submodules"
+    order: 213
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Подмодули"
+    summary: "Подмодули."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/12.git_bundling"
+    path: "labs/git/7.git_tools/12.git_bundling"
+    order: 214
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Пакеты Git"
+    summary: "Пакеты Git."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/13.git_replace"
+    path: "labs/git/7.git_tools/13.git_replace"
+    order: 215
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Замена объектов"
+    summary: "Замена объектов."
+    status: "Не начато"
+    note: ""
+  - id: "labs/git/7.git_tools/14.git_credential_storage"
+    path: "labs/git/7.git_tools/14.git_credential_storage"
+    order: 216
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/git"
+    title: "Хранилище учётных данных"
+    summary: "Хранилище учётных данных."
+    status: "Не начато"
+    note: ""
+  - id: "labs/bash/1.lab_bash_loops_conditions"
+    path: "labs/bash/1.lab_bash_loops_conditions"
+    order: 217
+    scale: main
+    section: "6. Автоматизация"
+    subsection: "labs/bash"
+    title: "Циклы и условия в Bash"
+    summary: "if, циклы и проверка скрипта."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/00-setup"
+    path: "labs/devops-junior-screening/00-setup"
+    order: 218
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Подготовка стенда"
+    summary: "Стенд для скрининга."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/01-linux-baseline"
+    path: "labs/devops-junior-screening/01-linux-baseline"
+    order: 219
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Linux baseline"
+    summary: "systemd, users, ssh, sudo."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/02-networking-firewall"
+    path: "labs/devops-junior-screening/02-networking-firewall"
+    order: 220
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Сеть и firewall"
+    summary: "IP, routing, NAT, firewall."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/03-ansible-baseline"
+    path: "labs/devops-junior-screening/03-ansible-baseline"
+    order: 221
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Ansible baseline"
+    summary: "playbooks, roles, inventory."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/04-virtualization"
+    path: "labs/devops-junior-screening/04-virtualization"
+    order: 222
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Виртуализация и контейнеры"
+    summary: "KVM или Docker."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/05-observability-metrics"
+    path: "labs/devops-junior-screening/05-observability-metrics"
+    order: 223
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Метрики"
+    summary: "Prometheus, node_exporter, Grafana."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/06-observability-logs"
+    path: "labs/devops-junior-screening/06-observability-logs"
+    order: 224
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Логи"
+    summary: "Loki и Promtail."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/07-secrets-vault"
+    path: "labs/devops-junior-screening/07-secrets-vault"
+    order: 225
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Секреты и Vault"
+    summary: "Least privilege и HashiCorp Vault."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/08-backup-restic"
+    path: "labs/devops-junior-screening/08-backup-restic"
+    order: 226
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Backup restic"
+    summary: "Резервные копии."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/09-zfs-snapshots"
+    path: "labs/devops-junior-screening/09-zfs-snapshots"
+    order: 227
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "ZFS snapshots"
+    summary: "datasets и snapshots."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/10-wireguard-vpn"
+    path: "labs/devops-junior-screening/10-wireguard-vpn"
+    order: 228
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "WireGuard VPN"
+    summary: "VPN."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/11-git-workflow"
+    path: "labs/devops-junior-screening/11-git-workflow"
+    order: 229
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Git workflow"
+    summary: "PR, review, роли."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/12-documentation"
+    path: "labs/devops-junior-screening/12-documentation"
+    order: 230
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "Документация"
+    summary: "README, runbook, postmortem, ADR."
+    status: "Не начато"
+    note: ""
+  - id: "labs/devops-junior-screening/FINAL-TEST"
+    path: "labs/devops-junior-screening/FINAL-TEST"
+    order: 231
+    scale: main
+    section: "7. Контрольная точка"
+    subsection: "labs/devops-junior-screening"
+    title: "FINAL-TEST"
+    summary: "Итоговое тестовое скрининга, 60–90 минут."
+    status: "Не начато"
+    note: ""
+  - id: "aegis-capstone"
+    path: "aegis-capstone"
+    order: 1
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Capstone Aegis"
+    summary: "Проект Azure + Terraform + Ansible."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "ansible-interview-questions"
+    path: "ansible-interview-questions"
+    order: 2
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Вопросы к собеседованию по Ansible"
+    summary: "Q&A, не лабораторная."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "k8s-new/k8s-interviews"
+    path: "k8s-new/k8s-interviews"
+    order: 3
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Вопросы к собеседованию по Kubernetes"
+    summary: "Теория для собеса."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "k8s-new/k8s-theory"
+    path: "k8s-new/k8s-theory"
+    order: 4
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Теория Kubernetes"
+    summary: "Учебная теория, не лабы из labs/kubernetes."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "bash_scripts"
+    path: "bash_scripts"
+    order: 5
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Трек bash_scripts level0–level7"
+    summary: "Пошаговые задания, не папка labs/bash."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "process"
+    path: "process"
+    order: 6
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Демо к курсу process"
+    summary: "daemon, sighup, зомби и скрипты."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "cloud/azure"
+    path: "cloud/azure"
+    order: 7
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Cloud: Azure"
+    summary: "Гайды и selfhosted-материалы."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "way-to-SKA"
+    path: "way-to-SKA"
+    order: 8
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Путь к CKA/CKAD/CKS"
+    summary: "Подготовка к сертификации Kubernetes."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "dev-sec-ops"
+    path: "dev-sec-ops"
+    order: 9
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "DevSecOps"
+    summary: "Учебные материалы курса DevSecOps."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "final-assignment"
+    path: "final-assignment"
+    order: 10
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Итоговое проверочное задание"
+    summary: "Диски, память, сеть и изоляция вместе."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "la"
+    path: "la"
+    order: 11
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Linux administration: swap и CPU"
+    summary: "Вспомогательные скрипты la."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "links"
+    path: "links"
+    order: 12
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Ссылки"
+    summary: "Коллекция ссылок."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "generate-logs"
+    path: "generate-logs"
+    order: 13
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Генерация логов"
+    summary: "Утилиты для учебных логов."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "labs/test-databases"
+    path: "labs/test-databases"
+    order: 14
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Учебные базы"
+    summary: "Скрипты демо-баз, не курс SQL."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "labs/kubernetes/cluster-kubespray"
+    path: "labs/kubernetes/cluster-kubespray"
+    order: 15
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Стенд Kubespray"
+    summary: "Установка кластера, не учебный модуль."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "labs/kubernetes/cluster-gke"
+    path: "labs/kubernetes/cluster-gke"
+    order: 16
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Стенд GKE"
+    summary: "Материалы кластера GKE."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "labs/docker/docs"
+    path: "labs/docker/docs"
+    order: 17
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Документы курса Docker"
+    summary: "Справка курса, не глава."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "labs/docker/legacy"
+    path: "labs/docker/legacy"
+    order: 18
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Legacy курса Docker"
+    summary: "Старый контент."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "previous/nginx"
+    path: "previous/nginx"
+    order: 19
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Nginx"
+    summary: "Отдельного раздела в репозитории ментора нет. Nginx встречается внутри ansible lab 3, docker production и прошлого экзамена Linux."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "previous/monitoring"
+    path: "previous/monitoring"
+    order: 20
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Мониторинг"
+    summary: "Отдельного общего раздела нет. Метрики есть в docker, kubernetes, postgresql и screening."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "previous/cicd"
+    path: "previous/cicd"
+    order: 21
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "CI/CD"
+    summary: "Отдельного общего трека нет. Есть глава labs/docker/13-cicd-github-actions."
+    status: "Не начато"
+    note: "Не входит в основной процент."
+  - id: "previous/local-ai"
+    path: "previous/local-ai"
+    order: 22
+    scale: additional
+    section: "Дополнительно"
+    subsection: "Дополнительно"
+    title: "Локальные ИИ"
+    summary: "В репозитории ментора отдельного раздела нет."
+    status: "Не начато"
+    note: "Не входит в основной процент."
