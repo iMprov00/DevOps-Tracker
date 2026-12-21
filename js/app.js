@@ -67,7 +67,7 @@ const KNOWN_RULE_TYPES = [
 ];
 
 const $ = (id) => document.getElementById(id);
-const isLocal = ["127.0.0.1", "localhost"].includes(location.hostname);
+let dataSource = "GitHub";
 
 function rawUrl(path) {
   const encoded = path.split("/").map(encodeURIComponent).join("/");
@@ -80,17 +80,13 @@ function localUrl(path) {
 }
 
 async function fetchText(path) {
-  if (isLocal) {
-    const local = await fetch(localUrl(path), { cache: "no-store" });
-    if (!local.ok) throw new Error(`Не удалось прочитать ${path}`);
-    return local.text();
-  }
   try {
     const response = await fetch(rawUrl(path), { cache: "no-store" });
     if (response.ok) return response.text();
   } catch (error) {
     // Если GitHub недоступен, ниже пробуем файлы рядом со страницей.
   }
+  dataSource = "локальная папка";
   const fallback = await fetch(localUrl(path), { cache: "no-store" });
   if (!fallback.ok) throw new Error(`Не удалось прочитать ${path}`);
   return fallback.text();
@@ -124,16 +120,12 @@ async function listLocalDir(dir) {
 }
 
 async function fetchTree() {
-  if (isLocal) {
-    const [progress, notes] = await Promise.all([
-      listLocalDir("progress"),
-      listLocalDir("konspekty"),
-    ]);
-    return [...progress, ...notes];
-  }
   try {
-    return await fetchGithubTree();
+    const paths = await fetchGithubTree();
+    dataSource = "GitHub";
+    return paths;
   } catch (error) {
+    dataSource = "локальная папка";
     const [progress, notes] = await Promise.all([
       listLocalDir("progress"),
       listLocalDir("konspekty"),
@@ -403,12 +395,13 @@ function buildModel(payload) {
     previousItems: TrackerParse.parsePreviousTasks(payload.roadmapMd),
     previousRecords: records.filter((item) => isPreviousId(item.topicId) || String(item.topicField).includes("ранее сданные")),
     updatedAt: barnaulNow(),
-    source: isLocal ? "локальная папка" : "GitHub",
+    source: dataSource,
     sections: groupBySection(stats.main),
   };
 }
 
 async function loadData() {
+  dataSource = "GitHub";
   const paths = await fetchTree();
   const progressPaths = paths.filter((path) => path.startsWith("progress/") && path.endsWith(".md"));
   const notePaths = paths.filter((path) => path.startsWith("konspekty/") && path.endsWith(".md") && !path.endsWith("README.md"));
@@ -790,7 +783,7 @@ async function refresh() {
   if (state.loading) return;
   state.loading = true;
   $("refresh").disabled = true;
-  $("status-line").textContent = isLocal ? "Загружаю данные из локальной папки…" : "Загружаю данные из репозитория…";
+  $("status-line").textContent = "Загружаю данные из репозитория…";
   try {
     state.data = await loadData();
     $("status-line").textContent = "";
