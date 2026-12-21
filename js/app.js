@@ -67,11 +67,17 @@ const KNOWN_RULE_TYPES = [
 ];
 
 const $ = (id) => document.getElementById(id);
-let dataSource = "GitHub";
+const isLocal = ["127.0.0.1", "localhost"].includes(location.hostname);
+let dataSource = isLocal ? "локальная папка" : "GitHub";
 
 function rawUrl(path) {
   const encoded = path.split("/").map(encodeURIComponent).join("/");
   return `https://raw.githubusercontent.com/${REPO.owner}/${REPO.name}/${REPO.branch}/${encoded}?t=${Date.now()}`;
+}
+
+function jsdelivrUrl(path) {
+  const encoded = path.split("/").map(encodeURIComponent).join("/");
+  return `https://cdn.jsdelivr.net/gh/${REPO.owner}/${REPO.name}@${REPO.branch}/${encoded}?t=${Date.now()}`;
 }
 
 function localUrl(path) {
@@ -79,17 +85,38 @@ function localUrl(path) {
   return `${encoded}?t=${Date.now()}`;
 }
 
+async function fetchOkText(url) {
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) throw new Error(`Не удалось прочитать ${url}`);
+  return response.text();
+}
+
 async function fetchText(path) {
+  if (isLocal) {
+    try {
+      const text = await fetchOkText(localUrl(path));
+      dataSource = "локальная папка";
+      return text;
+    } catch (error) {
+      // Если локальный файл ещё не скопирован, ниже пробуем GitHub.
+    }
+  }
   try {
-    const response = await fetch(rawUrl(path), { cache: "no-store" });
-    if (response.ok) return response.text();
+    const text = await fetchOkText(rawUrl(path));
+    dataSource = "GitHub";
+    return text;
+  } catch (error) {
+    // Если основной адрес GitHub недоступен, пробуем запасной.
+  }
+  try {
+    const text = await fetchOkText(jsdelivrUrl(path));
+    dataSource = "GitHub";
+    return text;
   } catch (error) {
     // Если GitHub недоступен, ниже пробуем файлы рядом со страницей.
   }
   dataSource = "локальная папка";
-  const fallback = await fetch(localUrl(path), { cache: "no-store" });
-  if (!fallback.ok) throw new Error(`Не удалось прочитать ${path}`);
-  return fallback.text();
+  return fetchOkText(localUrl(path));
 }
 
 async function fetchGithubTree() {
@@ -98,6 +125,27 @@ async function fetchGithubTree() {
   if (!response.ok) throw new Error("Не удалось получить список файлов репозитория.");
   const json = await response.json();
   return (json.tree || []).filter((item) => item.type === "blob").map((item) => item.path);
+}
+
+function flattenJsdelivr(nodes, prefix) {
+  const paths = [];
+  for (const node of nodes || []) {
+    const path = prefix ? `${prefix}/${node.name}` : node.name;
+    if (node.type === "directory" || node.type === "dir") {
+      paths.push(...flattenJsdelivr(node.files, path));
+    } else {
+      paths.push(path);
+    }
+  }
+  return paths;
+}
+
+async function fetchJsdelivrTree() {
+  const url = `https://data.jsdelivr.com/v1/packages/gh/${REPO.owner}/${REPO.name}@${REPO.branch}?t=${Date.now()}`;
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) throw new Error("Не удалось получить запасной список файлов репозитория.");
+  const json = await response.json();
+  return flattenJsdelivr(json.files, "");
 }
 
 async function listLocalDir(dir) {
@@ -119,18 +167,38 @@ async function listLocalDir(dir) {
   return files;
 }
 
+async function listLocalTree() {
+  const [progress, notes] = await Promise.all([
+    listLocalDir("progress"),
+    listLocalDir("konspekty"),
+  ]);
+  return [...progress, ...notes];
+}
+
 async function fetchTree() {
+  if (isLocal) {
+    try {
+      const paths = await listLocalTree();
+      dataSource = "локальная папка";
+      return paths;
+    } catch (error) {
+      // Если локальный список недоступен, ниже пробуем GitHub.
+    }
+  }
   try {
     const paths = await fetchGithubTree();
     dataSource = "GitHub";
     return paths;
   } catch (error) {
+    // Если api.github.com недоступен, берём запасной список файлов.
+  }
+  try {
+    const paths = await fetchJsdelivrTree();
+    dataSource = "GitHub";
+    return paths;
+  } catch (error) {
     dataSource = "локальная папка";
-    const [progress, notes] = await Promise.all([
-      listLocalDir("progress"),
-      listLocalDir("konspekty"),
-    ]);
-    return [...progress, ...notes];
+    return listLocalTree();
   }
 }
 
@@ -401,7 +469,7 @@ function buildModel(payload) {
 }
 
 async function loadData() {
-  dataSource = "GitHub";
+  dataSource = isLocal ? "локальная папка" : "GitHub";
   const paths = await fetchTree();
   const progressPaths = paths.filter((path) => path.startsWith("progress/") && path.endsWith(".md"));
   const notePaths = paths.filter((path) => path.startsWith("konspekty/") && path.endsWith(".md") && !path.endsWith("README.md"));
@@ -783,7 +851,7 @@ async function refresh() {
   if (state.loading) return;
   state.loading = true;
   $("refresh").disabled = true;
-  $("status-line").textContent = "Загружаю данные из репозитория…";
+  $("status-line").textContent = isLocal ? "Загружаю данные из локальной копии репозитория…" : "Загружаю данные из репозитория…";
   try {
     state.data = await loadData();
     $("status-line").textContent = "";
