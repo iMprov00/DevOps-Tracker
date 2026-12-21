@@ -1,0 +1,422 @@
+# Достижения программы прогресса.
+# Выдаются только если условие подтверждается роадмапом и записями progress/.
+achievements:
+  - id: first-passed
+    title: "Первая тема пройдена"
+    icon: "🌱"
+    group: "Количество тем"
+    condition: "Хотя бы одна тема основной шкалы имеет статус «Пройдено»."
+    rule:
+      type: main_passed_at_least
+      count: 1
+
+  - id: first-10
+    title: "Первые 10 тем пройдены"
+    icon: "🔟"
+    group: "Количество тем"
+    condition: "Не меньше 10 тем основной шкалы имеют статус «Пройдено»."
+    rule:
+      type: main_passed_at_least
+      count: 10
+
+  - id: passed-25
+    title: "25 тем пройдено"
+    icon: "🌿"
+    group: "Количество тем"
+    condition: "Не меньше 25 тем основной шкалы имеют статус «Пройдено»."
+    rule:
+      type: main_passed_at_least
+      count: 25
+
+  - id: passed-50
+    title: "50 тем пройдено"
+    icon: "🌳"
+    group: "Количество тем"
+    condition: "Не меньше 50 тем основной шкалы имеют статус «Пройдено»."
+    rule:
+      type: main_passed_at_least
+      count: 50
+
+  - id: passed-100
+    title: "100 тем пройдено"
+    icon: "💯"
+    group: "Количество тем"
+    condition: "Не меньше 100 тем основной шкалы имеют статус «Пройдено»."
+    rule:
+      type: main_passed_at_least
+      count: 100
+
+  - id: passed-150
+    title: "150 тем пройдено"
+    icon: "🚀"
+    group: "Количество тем"
+    condition: "Не меньше 150 тем основной шкалы имеют статус «Пройдено»."
+    rule:
+      type: main_passed_at_least
+      count: 150
+
+  - id: passed-200
+    title: "200 тем пройдено"
+    icon: "🏔️"
+    group: "Количество тем"
+    condition: "Не меньше 200 тем основной шкалы имеют статус «Пройдено»."
+    rule:
+      type: main_passed_at_least
+      count: 200
+
+  - id: path-quarter
+    title: "Четверть пути"
+    icon: "🧭"
+    group: "Путь"
+    condition: "Пройдено не меньше 25% тем основной шкалы."
+    rule:
+      type: main_percent_at_least
+      percent: 25
+
+  - id: path-half
+    title: "Половина пути"
+    icon: "⚖️"
+    group: "Путь"
+    condition: "Пройдено не меньше 50% тем основной шкалы."
+    rule:
+      type: main_percent_at_least
+      percent: 50
+
+  - id: path-three-quarters
+    title: "Три четверти пути"
+    icon: "🔥"
+    group: "Путь"
+    condition: "Пройдено не меньше 75% тем основной шкалы."
+    rule:
+      type: main_percent_at_least
+      percent: 75
+
+  - id: path-junior
+    title: "Уверенный Junior DevOps"
+    icon: "🏆"
+    group: "Путь"
+    condition: "Все 231 тема основной шкалы имеют статус «Пройдено»."
+    rule:
+      type: main_percent_at_least
+      percent: 100
+
+  - id: ls-certification
+    title: "Сертификация ls: 26 из 26"
+    icon: "🏅"
+    group: "Linux"
+    condition: "В записи прогресса прямо указано, что сертификация ls сдана на 26 из 26."
+    rule:
+      type: progress_file_contains
+      file: progress/2026-12-01-ls-certification.md
+      contains: "26 из 26"
+
+  - id: terminal-complete
+    title: "Раздел терминала завершён"
+    icon: "💻"
+    group: "Linux"
+    condition: "Все темы подраздела labs/linux-basics / 1.live-in-terminal имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/linux-basics / 1.live-in-terminal"
+
+  - id: linux-boot
+    title: "Загрузка Linux"
+    icon: "🥾"
+    group: "Linux"
+    condition: "Тема labs/linux-basics/boot имеет статус «Пройдено»."
+    rule:
+      type: topics_all_passed
+      ids:
+        - "labs/linux-basics/boot"
+
+  - id: linux-disk
+    title: "Диски освоены"
+    icon: "💾"
+    group: "Linux"
+    condition: "Все темы подраздела labs/linux-basics / disk имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/linux-basics / disk"
+
+  - id: linux-storage
+    title: "Хранилища освоены"
+    icon: "🗄️"
+    group: "Linux"
+    condition: "Все темы подраздела labs/storage (рядом с дисками) имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/storage (рядом с дисками)"
+
+  - id: linux-networking
+    title: "Сеть Linux освоена"
+    icon: "🌐"
+    group: "Linux"
+    condition: "Все темы подраздела labs/linux-basics / networking имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/linux-basics / networking"
+
+  - id: linux-memory
+    title: "Память Linux"
+    icon: "🧠"
+    group: "Linux"
+    condition: "Все темы подраздела labs/linux-memory имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/linux-memory"
+
+  - id: linux-cgroups
+    title: "Cgroups v2"
+    icon: "📦"
+    group: "Linux"
+    condition: "Все темы подраздела labs/linux-cgroups имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/linux-cgroups"
+
+  - id: linux-processes-passed
+    title: "Процессы Linux пройдены"
+    icon: "⚙️"
+    group: "Linux"
+    condition: "Обе темы labs/linux-processes/00-basics и labs/linux-processes/01-lab имеют статус «Пройдено»."
+    rule:
+      type: topics_all_passed
+      ids:
+        - "labs/linux-processes/00-basics"
+        - "labs/linux-processes/01-lab"
+
+  - id: processes-repeat
+    title: "Повторение процессов начато"
+    icon: "🔁"
+    group: "Linux"
+    condition: "Обе темы labs/linux-processes/00-basics и labs/linux-processes/01-lab имеют статус «Повторение»."
+    rule:
+      type: topics_have_status
+      ids:
+        - "labs/linux-processes/00-basics"
+        - "labs/linux-processes/01-lab"
+      status: "Повторение"
+
+  - id: linux-troubleshooting
+    title: "Поиск неисправностей Linux"
+    icon: "🔍"
+    group: "Linux"
+    condition: "Все темы подраздела labs/linux-troubleshooting имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/linux-troubleshooting"
+
+  - id: linux-lfcs-mock
+    title: "Пробный экзамен LFCS"
+    icon: "📝"
+    group: "Linux"
+    condition: "Тема labs/linux-basics/lfcs-mock-exam имеет статус «Пройдено»."
+    rule:
+      type: topics_all_passed
+      ids:
+        - "labs/linux-basics/lfcs-mock-exam"
+
+  - id: linux-section
+    title: "Раздел Linux завершён"
+    icon: "🐧"
+    group: "Linux"
+    condition: "Все темы основной шкалы раздела 1. Linux имеют статус «Пройдено»."
+    rule:
+      type: section_all_passed
+      section: "1. Linux"
+
+  - id: containers-isolation
+    title: "Изоляция процессов"
+    icon: "🧱"
+    group: "Контейнеры"
+    condition: "Все темы подраздела labs/linux-process-isolation имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/linux-process-isolation"
+
+  - id: containers-own-run
+    title: "Свой docker run"
+    icon: "🛠️"
+    group: "Контейнеры"
+    condition: "Тема labs/linux-process-isolation/11-capstone имеет статус «Пройдено»."
+    rule:
+      type: topics_all_passed
+      ids:
+        - "labs/linux-process-isolation/11-capstone"
+
+  - id: containers-docker
+    title: "Docker пройден"
+    icon: "🐳"
+    group: "Контейнеры"
+    condition: "Все темы подраздела labs/docker имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/docker"
+
+  - id: containers-docker-capstone
+    title: "Capstone Docker"
+    icon: "🚢"
+    group: "Контейнеры"
+    condition: "Тема labs/docker/12-capstone-projects имеет статус «Пройдено»."
+    rule:
+      type: topics_all_passed
+      ids:
+        - "labs/docker/12-capstone-projects"
+
+  - id: containers-section
+    title: "Раздел «Контейнеры» завершён"
+    icon: "🐋"
+    group: "Контейнеры"
+    condition: "Все темы основной шкалы раздела 2. Контейнеры имеют статус «Пройдено»."
+    rule:
+      type: section_all_passed
+      section: "2. Контейнеры"
+
+  - id: orchestration-k8s-modules
+    title: "Модули Kubernetes"
+    icon: "☸️"
+    group: "Оркестрация"
+    condition: "Все темы подраздела labs/kubernetes / modules имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/kubernetes / modules"
+
+  - id: orchestration-k8s-projects
+    title: "Проекты Kubernetes"
+    icon: "🗺️"
+    group: "Оркестрация"
+    condition: "Все 5 тем подраздела labs/kubernetes / projects имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/kubernetes / projects"
+
+  - id: orchestration-helm
+    title: "Helm"
+    icon: "⛵"
+    group: "Оркестрация"
+    condition: "Тема labs/helm/1.first-helm3-lab имеет статус «Пройдено»."
+    rule:
+      type: topics_all_passed
+      ids:
+        - "labs/helm/1.first-helm3-lab"
+
+  - id: orchestration-section
+    title: "Раздел «Оркестрация» завершён"
+    icon: "🛰️"
+    group: "Оркестрация"
+    condition: "Все темы основной шкалы раздела 3. Оркестрация имеют статус «Пройдено»."
+    rule:
+      type: section_all_passed
+      section: "3. Оркестрация"
+
+  - id: data-sql
+    title: "Основы SQL"
+    icon: "🗃️"
+    group: "Данные"
+    condition: "Все темы подраздела labs/sql-basics имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/sql-basics"
+
+  - id: data-postgresql
+    title: "PostgreSQL"
+    icon: "🐘"
+    group: "Данные"
+    condition: "Все темы подраздела labs/postgresql имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/postgresql"
+
+  - id: data-section
+    title: "Раздел «Данные» завершён"
+    icon: "📊"
+    group: "Данные"
+    condition: "Все темы основной шкалы раздела 4. Данные имеют статус «Пройдено»."
+    rule:
+      type: section_all_passed
+      section: "4. Данные"
+
+  - id: integrations-api
+    title: "API пройден"
+    icon: "🔌"
+    group: "Интеграции"
+    condition: "Все темы подраздела labs/api имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/api"
+
+  - id: integrations-jira
+    title: "Capstone Jira"
+    icon: "🎫"
+    group: "Интеграции"
+    condition: "Тема labs/api/modules/07-jira-capstone имеет статус «Пройдено»."
+    rule:
+      type: topics_all_passed
+      ids:
+        - "labs/api/modules/07-jira-capstone"
+
+  - id: automation-ansible
+    title: "Ansible пройден"
+    icon: "🤖"
+    group: "Автоматизация"
+    condition: "Все темы подраздела labs/ansible имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/ansible"
+
+  - id: automation-git
+    title: "Git пройден"
+    icon: "🔀"
+    group: "Автоматизация"
+    condition: "Все темы подраздела labs/git имеют статус «Пройдено»."
+    rule:
+      type: subsection_all_passed
+      subsection: "labs/git"
+
+  - id: automation-bash
+    title: "Bash пройден"
+    icon: "📜"
+    group: "Автоматизация"
+    condition: "Тема labs/bash/1.lab_bash_loops_conditions имеет статус «Пройдено»."
+    rule:
+      type: topics_all_passed
+      ids:
+        - "labs/bash/1.lab_bash_loops_conditions"
+
+  - id: automation-section
+    title: "Раздел «Автоматизация» завершён"
+    icon: "⚡"
+    group: "Автоматизация"
+    condition: "Все темы основной шкалы раздела 6. Автоматизация имеют статус «Пройдено»."
+    rule:
+      type: section_all_passed
+      section: "6. Автоматизация"
+
+  - id: checkpoint-final-test
+    title: "Финальный тест Junior DevOps"
+    icon: "🎯"
+    group: "Контрольная точка"
+    condition: "Тема labs/devops-junior-screening/FINAL-TEST имеет статус «Пройдено»."
+    rule:
+      type: topics_all_passed
+      ids:
+        - "labs/devops-junior-screening/FINAL-TEST"
+
+  - id: checkpoint-section
+    title: "Контрольная точка пройдена"
+    icon: "🏁"
+    group: "Контрольная точка"
+    condition: "Все 14 тем раздела 7. Контрольная точка, подраздел labs/devops-junior-screening, имеют статус «Пройдено»."
+    rule:
+      type: section_all_passed
+      section: "7. Контрольная точка"
+
+  - id: previous-linux-exam
+    title: "Прошлый экзамен Linux сдан"
+    icon: "🎓"
+    group: "Особые"
+    condition: "В записи previous/linux-exam сказано, что итоговый экзамен сдан."
+    rule:
+      type: progress_id_status_contains
+      id: previous/linux-exam
+      contains: "сдан"
