@@ -633,7 +633,7 @@ topics:
     title: "Лаба 01: процессы, продвинутый уровень"
     summary: "fork/COW, демоны, realtime-сигналы, IPC, gdb/ptrace."
     status: "Повторение"
-    note: "21.12.2026 задание 1 «Анатомия файлового дескриптора» устно разобрано и засчитано 5 из 5. Задания 2–15 ещё не пройдены."
+    note: "21.12.2026 задания 1–2 устно разобраны, задание 2 засчитано 5 из 5. Задания 3–15 ещё не пройдены."
   - id: "labs/linux-troubleshooting/01-system-cpu-ram"
     path: "labs/linux-troubleshooting/01-system-cpu-ram"
     order: 63
