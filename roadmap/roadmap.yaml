@@ -633,7 +633,7 @@ topics:
     title: "Лаба 01: процессы, продвинутый уровень"
     summary: "fork/COW, демоны, realtime-сигналы, IPC, gdb/ptrace."
     status: "Повторение"
-    note: "21.12.2026 задания 1–2 устно разобраны, задание 2 засчитано 5 из 5. Задания 3–15 ещё не пройдены."
+    note: "21.12.2026 задания 1–3 из 15 устно пройдены, задание 3 засчитано 6 из 6. Задания 4–15 ещё не пройдены. Запись: progress/2026-12-21-linux-processes-01-task-3.md. Конспект: konspekty/linux-processes-01-lab.md."
   - id: "labs/linux-troubleshooting/01-system-cpu-ram"
     path: "labs/linux-troubleshooting/01-system-cpu-ram"
     order: 63
