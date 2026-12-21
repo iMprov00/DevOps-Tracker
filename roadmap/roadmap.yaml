@@ -1,6 +1,6 @@
 # Данные роадмапа для будущей программы прогресса.
 goal: "Уверенный Junior DevOps"
-updated: "2026-12-20"
+updated: "2026-12-21"
 mentor_repo: "https://github.com/dedanimalfarm/lern"
 mentor_branch: main
 progress:
@@ -623,7 +623,7 @@ topics:
     title: "Лаба 00: основы процессов"
     summary: "ps, /proc, дескрипторы, сигналы, systemd, зомби, фон, FIFO, strace, lsof."
     status: "Повторение"
-    note: "20.12.2026 задания 1–8 устно разобраны, задание 8 засчитано 6 из 6. Задание 9 ещё не пройдено."
+    note: "20–21.12.2026 все задания 1–9 устно разобраны, задание 9 засчитано 7 из 7. Устное повторение лабы 00 завершено. Практические задания Максим выполняет самостоятельно."
   - id: "labs/linux-processes/01-lab"
     path: "labs/linux-processes/01-lab"
     order: 62
