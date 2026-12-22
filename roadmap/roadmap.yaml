@@ -622,7 +622,7 @@ topics:
     title: "Лаба 00: основы процессов"
     summary: "ps, /proc, дескрипторы, сигналы, systemd, зомби, фон, FIFO, strace, lsof."
     status: "Пройдено"
-    note: "20–21.12.2026 все задания 1–9 устно разобраны, задание 9 засчитано 7 из 7. Устное повторение лабы 00 завершено. 21.12.2026 пройден итоговый блиц-повтор по заданиям 1–9 (9 из 9). 22.12.2026 раздел labs/linux-processes полностью пройден (устное повторение)."
+    note: "20–21.12.2026 все задания 1–9 устно разобраны, задание 9 засчитано 7 из 7. Устное повторение лабы 00 завершено. 21.12.2026 пройден итоговый блиц-повтор по заданиям 1–9 (9 из 9). 22.12.2026 раздел labs/linux-processes полностью пройден (устное повторение). 22.12.2026 сдан итоговый блиц-экзамен по разделу labs/linux-processes (00-basics + 01-lab): 8.5/10. Запись: progress/2026-12-22-linux-processes-blitz-exam.md."
   - id: "labs/linux-processes/01-lab"
     path: "labs/linux-processes/01-lab"
     order: 62
@@ -632,7 +632,7 @@ topics:
     title: "Лаба 01: процессы, продвинутый уровень"
     summary: "fork/COW, демоны, realtime-сигналы, IPC, gdb/ptrace."
     status: "Пройдено"
-    note: "21–22.12.2026 все задания 1–15 из 15 устно пройдены, задание 15 засчитано 4 из 4. Лаба полностью пройдена (15 из 15). Раздел labs/linux-processes полностью пройден (устное повторение). Запись: progress/2026-12-22-linux-processes-01-task-15.md. Конспект: konspekty/linux-processes-01-lab.md."
+    note: "21–22.12.2026 все задания 1–15 из 15 устно пройдены, задание 15 засчитано 4 из 4. Лаба полностью пройдена (15 из 15). Раздел labs/linux-processes полностью пройден (устное повторение). 22.12.2026 сдан итоговый блиц-экзамен по разделу labs/linux-processes (00-basics + 01-lab): 8.5/10. Запись лабы: progress/2026-12-22-linux-processes-01-task-15.md. Запись экзамена: progress/2026-12-22-linux-processes-blitz-exam.md. Конспект: konspekty/linux-processes-01-lab.md."
   - id: "labs/linux-troubleshooting/01-system-cpu-ram"
     path: "labs/linux-troubleshooting/01-system-cpu-ram"
     order: 63
