@@ -15,10 +15,10 @@
 
 ## Процессы
 
-- [`linux-processes-00-basics.md`](linux-processes-00-basics.md) — разобранные задания 1–9 лабы `00-basics`.
-- [`linux-processes-01-lab.md`](linux-processes-01-lab.md) — разобранные задания 1–14 из 15 лабы `01-lab`.
+- [`linux-processes-00-basics.md`](linux-processes-00-basics.md) — разобранные задания 1–9 лабы `00-basics`. Лаба завершена.
+- [`linux-processes-01-lab.md`](linux-processes-01-lab.md) — разобранные задания 1–15 из 15 лабы `01-lab`. Лаба завершена (15/15).
 
-Обе лабы в статусе «Повторение».
+Обе лабы раздела `linux-processes` полностью пройдены (устное повторение).
 
 ## Ранее пройденные задания
 
