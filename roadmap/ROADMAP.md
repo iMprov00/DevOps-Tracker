@@ -383,7 +383,7 @@
   - Ссылка: https://github.com/dedanimalfarm/lern/tree/main/labs/linux-processes/01-lab
   - Кратко: fork/COW, демоны, realtime-сигналы, IPC, gdb/ptrace.
   - Статус: Повторение
-  - Заметка: 21–22.12.2026 задания 1–11 из 15 устно пройдены, задание 11 засчитано 4 из 4. Задания 12–15 ещё не пройдены. Запись: `progress/2026-12-22-linux-processes-01-task-11.md`. Конспект: `konspekty/linux-processes-01-lab.md`.
+  - Заметка: 21–22.12.2026 задания 1–12 из 15 устно пройдены, задание 12 засчитано 4 из 4. Задания 13–15 ещё не пройдены. Запись: `progress/2026-12-22-linux-processes-01-task-12.md`. Конспект: `konspekty/linux-processes-01-lab.md`.
 
 ### labs/linux-troubleshooting
 
